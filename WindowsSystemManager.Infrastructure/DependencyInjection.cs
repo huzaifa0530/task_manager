@@ -2,8 +2,15 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using WindowsSystemManager.Application.Interfaces.Performance;
 using WindowsSystemManager.Application.Interfaces.Processes;
 using WindowsSystemManager.Infrastructure.Services.Network;
+using WindowsSystemManager.Infrastructure.Services.Performance;
+using WindowsSystemManager.Infrastructure.Services.Performance.CPU;
+using WindowsSystemManager.Infrastructure.Services.Performance.Disk;
+using WindowsSystemManager.Infrastructure.Services.Performance.GPU;
+using WindowsSystemManager.Infrastructure.Services.Performance.Memory;
+using WindowsSystemManager.Infrastructure.Services.Performance.Network;
 using WindowsSystemManager.Infrastructure.Services.Processes;
 using WindowsSystemManager.Infrastructure.Services.Processes.Cpu;
 using WindowsSystemManager.Infrastructure.Services.Processes.Disk;
@@ -41,6 +48,31 @@ namespace WindowsSystemManager.Infrastructure
             services.AddSingleton<GpuUsageCache>();
             services.AddHostedService<GpuBackgroundMonitor>();
             services.AddSingleton<ProcessUserMonitor>();
+            services.AddSingleton<SystemCpuMonitor>();
+            services.AddSingleton<CpuHistoryCache>();
+            services.AddHostedService<SystemPerformanceCollector>();
+            services.AddScoped<
+                ISystemCpuPerformanceService,
+                SystemCpuPerformanceService>();
+            services.AddSingleton<CpuHardwareInfoService>();
+            services.AddSingleton<CpuSystemStatisticsService>();
+            services.AddSingleton<GpuHistoryCache>();
+            services.AddSingleton<WindowsSystemManager.Infrastructure.Services.Performance.GPU.GpuMonitor>();
+            services.AddHostedService(provider =>
+                provider.GetRequiredService<WindowsSystemManager.Infrastructure.Services.Performance.GPU.GpuMonitor>());
+            services.AddSingleton<GpuHardwareInfoService>();
+            services.AddScoped<IGpuPerformanceService, GpuPerformanceService>();
+            services.AddSingleton<WifiMonitor>();
+            services.AddHostedService(provider => provider.GetRequiredService<WifiMonitor>());
+            services.AddScoped<INetworkPerformanceService, NetworkPerformanceService>();
+            services.AddSingleton<DiskMetricCache>();
+            services.AddSingleton<DiskHardwareInfoService>();
+            services.AddHostedService<DiskMonitor>();
+            services.AddScoped<IDiskPerformanceService, DiskPerformanceService>();
+            services.AddSingleton<MemoryMetricCache>();
+            services.AddHostedService<MemoryMonitor>();
+            services.AddSingleton<MemoryHardwareInfoService>();
+            services.AddScoped<IMemoryPerformanceService, MemoryPerformanceService>();
             return services;
         }
     }
