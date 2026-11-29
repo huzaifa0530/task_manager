@@ -22,7 +22,13 @@ namespace WindowsSystemManager.Application.DTOs.Processes
         public string username { get; set; } = string.Empty;
 
 
-
+        public double DiskReadMBps { get; set; }
+        public double DiskWriteMBps { get; set; }
+        public double NetworkUploadBytesPerSecond { get; set; }
+        public double NetworkDownloadBytesPerSecond { get; set; }
+        public double GPUUsagePercentage { get; set; }
+        public uint? SessionId { get; set; }
+        public string SessionStatus { get; set; } = "Unknown";
 
 
     }

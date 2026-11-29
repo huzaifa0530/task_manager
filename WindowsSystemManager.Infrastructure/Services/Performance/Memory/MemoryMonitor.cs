@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Hosting;
 namespace WindowsSystemManager.Infrastructure.Services.Performance.Memory;
-
+using System.Diagnostics;
 public sealed class MemoryMonitor : BackgroundService
 {
     private readonly MemoryMetricCache _cache;
@@ -104,7 +104,8 @@ public sealed class MemoryMonitor : BackgroundService
             CommitLimitBytes = commitLimit,
             CachedMemoryBytes = cached,
             PagedPoolBytes = pagedPool,
-            NonPagedPoolBytes = nonPagedPool
+            NonPagedPoolBytes = nonPagedPool,
+            CompressedMemoryBytes = GetCompressedMemoryBytes()
         });
     }
     [DllImport("kernel32.dll", SetLastError = true)]
@@ -159,5 +160,23 @@ public sealed class MemoryMonitor : BackgroundService
     {
         public uint CStatus;
         public long LongValue;
+    }
+    private static ulong GetCompressedMemoryBytes()
+    {
+        ulong total = 0;
+        foreach (var process in Process.GetProcessesByName("Memory Compression"))
+        {
+            using (process)
+            {
+                try
+                {
+                    total += (ulong)Math.Max(0, process.WorkingSet64);
+                }
+                catch
+                {
+                }
+            }
+        }
+        return total;
     }
 }

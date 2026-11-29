@@ -35,6 +35,7 @@ public sealed class MemoryPerformanceService : IMemoryPerformanceService
             ConfiguredSpeedMHz = hardware.ConfiguredSpeedMHz,
             SlotsUsed = hardware.SlotsUsed,
             TotalSlots = hardware.TotalSlots,
+            CompressedMemoryGB = metric.CompressedMemoryBytes / BytesPerGb,
             FormFactor = hardware.FormFactor,
             History = _cache.GetHistory().Select(x => new MemoryHistoryDto
             {

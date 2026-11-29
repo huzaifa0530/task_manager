@@ -1,5 +1,4 @@
 ﻿
-using System;
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -10,32 +9,70 @@ public sealed class ProcessUserMonitor
 {
     private const uint ProcessQueryLimitedInformation = 0x1000;
     private const uint TokenQuery = 0x0008;
-    private const int TokenUser = 1;//it tell which info w eneed form security token
-    private const int ErrorInsufficientBuffer = 122; // it tel about how much buffer we need 
-
+    private const int TokenUser = 1;
+    private const int ErrorInsufficientBuffer = 122;
     private readonly ConcurrentDictionary<int, CacheEntry> _cache = new();
 
     public string GetProcessUserName(int processId, DateTime processStartTime)
     {
         if (_cache.TryGetValue(processId, out var cached) &&
             cached.StartTime == processStartTime)
-        {
             return cached.UserName;
-        }
 
         string userName = GetUserNameFromWindows(processId);
-
         _cache[processId] = new CacheEntry(processStartTime, userName);
-
         return userName;
+    }
+
+    public uint? GetProcessSessionId(int processId)
+    {
+        return ProcessIdToSessionId((uint)processId, out uint sessionId)
+            ? sessionId
+            : null;
+    }
+
+    public Dictionary<uint, string> GetSessionStatuses()
+    {
+        var statuses = new Dictionary<uint, string>();
+
+        if (!WTSEnumerateSessions(
+                IntPtr.Zero, 0, 1,
+                out IntPtr sessionBuffer,
+                out int sessionCount))
+            return statuses;
+
+        try
+        {
+            int size = Marshal.SizeOf<WTS_SESSION_INFO>();
+
+            for (int i = 0; i < sessionCount; i++)
+            {
+                IntPtr current = IntPtr.Add(sessionBuffer, i * size);
+                var session = Marshal.PtrToStructure<WTS_SESSION_INFO>(current);
+
+                string status = session.State switch
+                {
+                    WTS_CONNECTSTATE_CLASS.WTSActive => "Active",
+                    WTS_CONNECTSTATE_CLASS.WTSDisconnected => "Disconnected",
+                    _ => "Other"
+                };
+
+                statuses[session.SessionId] = status;
+            }
+        }
+        finally
+        {
+            WTSFreeMemory(sessionBuffer);
+        }
+
+        return statuses;
     }
 
     private static string GetUserNameFromWindows(int processId)
     {
-       //intrptr is for mmery addres
         IntPtr processHandle = IntPtr.Zero;
         IntPtr tokenHandle = IntPtr.Zero;
-        IntPtr tokenInformation = IntPtr.Zero;//pointer refrence
+        IntPtr tokenInformation = IntPtr.Zero;
 
         try
         {
@@ -47,13 +84,8 @@ public sealed class ProcessUserMonitor
             if (processHandle == IntPtr.Zero)
                 return "Unavailable";
 
-            if (!OpenProcessToken(
-                    processHandle,
-                    TokenQuery,
-                    out tokenHandle))
-            {
+            if (!OpenProcessToken(processHandle, TokenQuery, out tokenHandle))
                 return "Unavailable";
-            }
 
             GetTokenInformation(
                 tokenHandle,
@@ -62,9 +94,8 @@ public sealed class ProcessUserMonitor
                 0,
                 out uint requiredSize);
 
-            int error = Marshal.GetLastWin32Error();
-
-            if (requiredSize == 0 || error != ErrorInsufficientBuffer)
+            if (requiredSize == 0 ||
+                Marshal.GetLastWin32Error() != ErrorInsufficientBuffer)
                 return "Unavailable";
 
             tokenInformation = Marshal.AllocHGlobal((int)requiredSize);
@@ -75,50 +106,42 @@ public sealed class ProcessUserMonitor
                     tokenInformation,
                     requiredSize,
                     out _))
-            {
                 return "Unavailable";
-            }
 
             TOKEN_USER tokenUser =
                 Marshal.PtrToStructure<TOKEN_USER>(tokenInformation);
-
-            IntPtr sid = tokenUser.User.Sid;
 
             uint nameLength = 0;
             uint domainLength = 0;
 
             LookupAccountSid(
                 null,
-                sid,
+                tokenUser.User.Sid,
                 null,
                 ref nameLength,
                 null,
                 ref domainLength,
                 out _);
 
-            error = Marshal.GetLastWin32Error();
-
-            if (error != ErrorInsufficientBuffer)
+            if (Marshal.GetLastWin32Error() != ErrorInsufficientBuffer)
                 return "Unavailable";
 
             var accountName = new StringBuilder((int)nameLength);
-            var domainName = new StringBuilder((int)domainLength);
+            var domainName = new StringBuilder(Math.Max(1, (int)domainLength));
 
             if (!LookupAccountSid(
                     null,
-                    sid,
+                    tokenUser.User.Sid,
                     accountName,
                     ref nameLength,
                     domainName,
                     ref domainLength,
                     out _))
-            {
                 return "Unavailable";
-            }
 
             return accountName.ToString();
         }
-        catch (Exception)
+        catch
         {
             return "Unavailable";
         }
@@ -144,9 +167,7 @@ public sealed class ProcessUserMonitor
         }
     }
 
-    private sealed record CacheEntry(
-        DateTime StartTime,
-        string UserName);
+    private sealed record CacheEntry(DateTime StartTime, string UserName);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct TOKEN_USER
@@ -161,11 +182,38 @@ public sealed class ProcessUserMonitor
         public uint Attributes;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WTS_SESSION_INFO
+    {
+        public uint SessionId;
+        public IntPtr WinStationName;
+        public WTS_CONNECTSTATE_CLASS State;
+    }
+
+    private enum WTS_CONNECTSTATE_CLASS
+    {
+        WTSActive,
+        WTSConnected,
+        WTSConnectQuery,
+        WTSShadow,
+        WTSDisconnected,
+        WTSIdle,
+        WTSListen,
+        WTSReset,
+        WTSDown,
+        WTSInit
+    }
+
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern IntPtr OpenProcess(
         uint desiredAccess,
         bool inheritHandle,
         int processId);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool ProcessIdToSessionId(
+        uint processId,
+        out uint sessionId);
 
     [DllImport("advapi32.dll", SetLastError = true)]
     private static extern bool OpenProcessToken(
@@ -181,10 +229,7 @@ public sealed class ProcessUserMonitor
         uint tokenInformationLength,
         out uint returnLength);
 
-    [DllImport(
-        "advapi32.dll",
-        CharSet = CharSet.Unicode,
-        SetLastError = true)]
+    [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool LookupAccountSid(
         string? systemName,
         IntPtr sid,
@@ -193,6 +238,17 @@ public sealed class ProcessUserMonitor
         StringBuilder? referencedDomainName,
         ref uint referencedDomainNameLength,
         out int use);
+
+    [DllImport("wtsapi32.dll", EntryPoint = "WTSEnumerateSessionsW", SetLastError = true)]
+    private static extern bool WTSEnumerateSessions(
+        IntPtr server,
+        int reserved,
+        int version,
+        out IntPtr sessionInfo,
+        out int count);
+
+    [DllImport("wtsapi32.dll")]
+    private static extern void WTSFreeMemory(IntPtr memory);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool CloseHandle(IntPtr handle);

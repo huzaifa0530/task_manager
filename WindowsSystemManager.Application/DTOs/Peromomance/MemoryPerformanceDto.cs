@@ -1,4 +1,5 @@
-﻿namespace WindowsSystemManager.Application.DTOs.Performance.Memory;
+﻿
+namespace WindowsSystemManager.Application.DTOs.Performance.Memory;
 
 public sealed class MemoryPerformanceDto
 {
@@ -17,7 +18,7 @@ public sealed class MemoryPerformanceDto
     public int SlotsUsed { get; set; }
     public int TotalSlots { get; set; }
     public string FormFactor { get; set; } = "Unknown";
-    public double? CompressedMemoryGB { get; set; }
+    public double CompressedMemoryGB { get; set; }
     public List<MemoryHistoryDto> History { get; set; } = new();
 }
 public sealed class MemoryHistoryDto

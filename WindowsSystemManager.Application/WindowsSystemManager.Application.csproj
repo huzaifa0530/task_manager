@@ -10,4 +10,8 @@
     <ProjectReference Include="..\indowsSystemManager.Domain\indowsSystemManager.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOs\Peromomance\u\" />
+  </ItemGroup>
+
 </Project>

@@ -2,21 +2,26 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
 using WindowsSystemManager.Application.Interfaces.Performance;
 using WindowsSystemManager.Application.Interfaces.Processes;
+using WindowsSystemManager.Application.Interfaces.Services;
 using WindowsSystemManager.Infrastructure.Services.Network;
 using WindowsSystemManager.Infrastructure.Services.Performance;
+using WindowsSystemManager.Infrastructure.Services.Performance.AppHistory;
 using WindowsSystemManager.Infrastructure.Services.Performance.CPU;
 using WindowsSystemManager.Infrastructure.Services.Performance.Disk;
 using WindowsSystemManager.Infrastructure.Services.Performance.GPU;
 using WindowsSystemManager.Infrastructure.Services.Performance.Memory;
 using WindowsSystemManager.Infrastructure.Services.Performance.Network;
+using WindowsSystemManager.Infrastructure.Services.Performance.Users;
 using WindowsSystemManager.Infrastructure.Services.Processes;
 using WindowsSystemManager.Infrastructure.Services.Processes.Cpu;
 using WindowsSystemManager.Infrastructure.Services.Processes.Disk;
 using WindowsSystemManager.Infrastructure.Services.Processes.Memory;
 using WindowsSystemManager.Infrastructure.Services.Processes.Network;
 using WindowsSystemManager.Infrastructure.Services.Processes.User;
+using WindowsSystemManager.Infrastructure.Services.WindowsServices;
 namespace WindowsSystemManager.Infrastructure
 {
     public static class DependencyInjection
@@ -73,6 +78,16 @@ namespace WindowsSystemManager.Infrastructure
             services.AddHostedService<MemoryMonitor>();
             services.AddSingleton<MemoryHardwareInfoService>();
             services.AddScoped<IMemoryPerformanceService, MemoryPerformanceService>();
+            services.AddSingleton<SrumReader>();
+            services.AddSingleton<AppHistoryCache>();
+            services.AddHostedService<AppHistoryBackgroundMonitor>();
+            services.AddScoped<IAppHistoryService, AppHistoryService>();
+            services.AddSingleton<WindowsServiceReader>();
+            services.AddSingleton<ServicesCache>();
+            services.AddHostedService<ServicesBackgroundMonitor>();
+            services.AddScoped<IServiceInfoService, ServiceInfoService>();
+            services.AddScoped<IUserPerformanceService, UserPerformanceService>();
+            services.AddScoped<IPerformanceHeaderService, PerformanceHeaderService>();
             return services;
         }
     }

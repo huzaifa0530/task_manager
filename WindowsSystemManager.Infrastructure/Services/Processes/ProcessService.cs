@@ -99,6 +99,13 @@ namespace WindowsSystemManager.Infrastructure.Services.Processes
                                 gpuUsage,
                                 readMBps,
                                 writeMBps);
+                            var sessionStatuses = _processUserMonitor.GetSessionStatuses();
+                            uint? sessionId = _processUserMonitor.GetProcessSessionId(processId);
+
+                            string sessionStatus = sessionId.HasValue &&
+                                                   sessionStatuses.TryGetValue(sessionId.Value, out var status)
+                                ? status
+                                : "Unknown";
                             processes.Add(new ProcessDto
                             {
                                 ProcessId = p.Id,
@@ -122,11 +129,20 @@ namespace WindowsSystemManager.Infrastructure.Services.Processes
                                 GPU_engine = gpuMetric?.Engine ?? "N/A",
 
                                 Power_usage = powerMetric.PowerUsage,
+
                                 Power_usage_trend = powerMetric.PowerTrend,
 
                                 username = _processUserMonitor.GetProcessUserName(
     processId,
-    p.StartTime)
+    p.StartTime),
+                                       DiskReadMBps = readMBps,
+                                DiskWriteMBps = writeMBps,
+                                NetworkUploadBytesPerSecond = uploadBytesPerSecond,
+                                NetworkDownloadBytesPerSecond = downloadBytesPerSecond,
+                                GPUUsagePercentage = gpuUsage,
+                                SessionId = sessionId,
+                                SessionStatus = sessionStatus,
+
                             });
                         }
                     }
