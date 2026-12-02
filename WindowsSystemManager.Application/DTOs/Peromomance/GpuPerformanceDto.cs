@@ -1,4 +1,4 @@
-﻿namespace WindowsSystemManager.Application.DTOs.Performance.GPU;
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
 
 public sealed class GpuPerformanceDto
 {

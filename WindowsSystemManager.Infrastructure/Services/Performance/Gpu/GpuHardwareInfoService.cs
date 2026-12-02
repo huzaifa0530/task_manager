@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
-namespace WindowsSystemManager.Infrastructure.Services.Performance.GPU;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Gpu;
 
 public sealed class GpuHardwareInfoService
 {

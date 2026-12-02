@@ -1,8 +1,7 @@
 ﻿
 using System.Collections.Concurrent;
-using WindowsSystemManager.Infrastructure.Services.Processes.Network;
 
-namespace WindowsSystemManager.Infrastructure.Services.Network;
+namespace WindowsSystemManager.Infrastructure.Services.Processes.Network;
 
 public sealed class ProcessNetworkRateCalculator
 {

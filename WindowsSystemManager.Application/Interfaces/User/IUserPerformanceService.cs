@@ -1,5 +1,5 @@
-﻿using WindowsSystemManager.Application.DTOs.Peromomance.Users;
-namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+﻿using WindowsSystemManager.Application.DTOs.User;
+namespace WindowsSystemManager.Application.Interfaces.User;
 
 public interface IUserPerformanceService
 {

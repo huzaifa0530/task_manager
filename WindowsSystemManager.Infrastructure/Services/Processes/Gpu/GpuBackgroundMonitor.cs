@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace WindowsSystemManager.Infrastructure.Services.Processes;
+namespace WindowsSystemManager.Infrastructure.Services.Processes.Gpu;
 
 public sealed class GpuBackgroundMonitor : BackgroundService
 {

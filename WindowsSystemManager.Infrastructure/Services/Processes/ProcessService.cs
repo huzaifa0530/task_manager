@@ -9,9 +9,12 @@ using WindowsSystemManager.Application.DTOs.Processes;
 using WindowsSystemManager.Application.Interfaces.Processes;
 using WindowsSystemManager.Infrastructure.Services.Processes.Cpu;
 using WindowsSystemManager.Infrastructure.Services.Processes.Disk;
+using WindowsSystemManager.Infrastructure.Services.Processes.Gpu;
 using WindowsSystemManager.Infrastructure.Services.Processes.Memory;
 using WindowsSystemManager.Infrastructure.Services.Processes.Network;
+using WindowsSystemManager.Infrastructure.Services.Processes.Power;
 using WindowsSystemManager.Infrastructure.Services.Processes.User;
+
 namespace WindowsSystemManager.Infrastructure.Services.Processes
 {
     public class ProcessService : IProcessService

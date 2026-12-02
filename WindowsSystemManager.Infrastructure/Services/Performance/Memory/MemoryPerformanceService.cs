@@ -1,5 +1,6 @@
-﻿using WindowsSystemManager.Application.DTOs.Performance.Memory;
-using WindowsSystemManager.Application.Interfaces.Performance;
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
 namespace WindowsSystemManager.Infrastructure.Services.Performance.Memory;
 
 public sealed class MemoryPerformanceService : IMemoryPerformanceService

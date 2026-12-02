@@ -2,7 +2,7 @@
 using System.Diagnostics;
 using System.Globalization;
 
-namespace WindowsSystemManager.Infrastructure.Services.Processes;
+namespace WindowsSystemManager.Infrastructure.Services.Processes.Gpu;
 public sealed class GpuMetric
 {
     public double UsagePercentage { get; set; }

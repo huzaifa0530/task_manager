@@ -1,9 +1,8 @@
 ﻿
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using WindowsSystemManager.Infrastructure.Services.Performance.CPU;
 
-namespace WindowsSystemManager.Infrastructure.Services.Performance;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Cpu;
 
 public  class SystemPerformanceCollector : BackgroundService
 {

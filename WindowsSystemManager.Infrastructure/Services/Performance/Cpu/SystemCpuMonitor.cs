@@ -1,7 +1,7 @@
 ﻿
 using System.Runtime.InteropServices;
 
-namespace WindowsSystemManager.Infrastructure.Services.Performance.CPU;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Cpu;
 
 //this file is used to gete overe cpu udage using native tSystemTimes fuction and then collectiing data to calcuate usage
 public class SystemCpuMonitor

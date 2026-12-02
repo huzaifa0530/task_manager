@@ -1,5 +1,5 @@
 ﻿using WindowsSystemManager.Application.DTOs.Peromomance;
-using WindowsSystemManager.Application.Interfaces.Performance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
 namespace WindowsSystemManager.Infrastructure.Services.Performance;
 
 public sealed class PerformanceHeaderService : IPerformanceHeaderService

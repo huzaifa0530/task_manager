@@ -1,7 +1,7 @@
 ﻿using WindowsSystemManager.Application.DTOs.Peromomance;
-using WindowsSystemManager.Application.Interfaces.Performance;
-using WindowsSystemManager.Infrastructure.Services.Performance.CPU;
-namespace WindowsSystemManager.Infrastructure.Services.Performance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Cpu;
 
 public sealed class SystemCpuPerformanceService : ISystemCpuPerformanceService
 {

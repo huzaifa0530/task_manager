@@ -1,5 +1,4 @@
-﻿
-namespace WindowsSystemManager.Application.DTOs.Performance.Disk;
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
 
 public sealed class DiskPerformanceDto
 {

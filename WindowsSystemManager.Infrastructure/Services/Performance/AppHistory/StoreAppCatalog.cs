@@ -1,17 +1,38 @@
-﻿// Project: WindowsSystemManager.Infrastructure
-// Path:    Services/Performance/AppHistory/StoreAppCatalog.cs  (new file)
-// Needs TargetFramework net10.0-windows10.0.19041.0 in the Infrastructure AND API projects.
-// Run as Administrator. NOT compiled or tested here.
+﻿
+#if WINDOWS
 using Windows.Management.Deployment;
+#endif
 
 namespace WindowsSystemManager.Infrastructure.Services.Performance.AppHistory;
 
-public sealed record StoreAppInfo(string FamilyName, string DisplayName);
+public sealed record StoreAppInfo(
+    string FamilyName,
+    string DisplayName,
+    string Publisher = "",
+    string AppUserModelId = "");
 
 public static class StoreAppCatalog
 {
+    private static string ExtractPublisher(string? subject)
+    {
+        if (string.IsNullOrWhiteSpace(subject))
+            return "";
+
+        var match = System.Text.RegularExpressions.Regex.Match(
+            subject,
+            "CN=(?:\"([^\"]+)\"|([^,]+))");
+
+        if (!match.Success)
+            return subject;
+
+        return (match.Groups[1].Success
+            ? match.Groups[1].Value
+            : match.Groups[2].Value).Trim();
+    }
+
     public static IReadOnlyList<StoreAppInfo> Load()
     {
+#if WINDOWS
         var result = new List<StoreAppInfo>();
         var manager = new PackageManager();
 
@@ -19,20 +40,32 @@ public static class StoreAppCatalog
         {
             try
             {
-                if (package.IsFramework || package.IsResourcePackage) continue;
+                if (package.IsFramework || package.IsResourcePackage)
+                    continue;
 
-                var entries = package.GetAppListEntriesAsync().AsTask().GetAwaiter().GetResult();
+                var entries = package.GetAppListEntriesAsync()
+                    .AsTask()
+                    .GetAwaiter()
+                    .GetResult();
+
                 var entry = entries.FirstOrDefault();
-                if (entry is null) continue; 
+
+                if (entry is null)
+                    continue;
 
                 var name = entry.DisplayInfo.DisplayName;
-                if (string.IsNullOrWhiteSpace(name)) continue;
 
-                result.Add(new StoreAppInfo(package.Id.FamilyName, name));
+                if (string.IsNullOrWhiteSpace(name))
+                    continue;
+
+                result.Add(new StoreAppInfo(
+                    package.Id.FamilyName,
+                    name,
+                    ExtractPublisher(package.Id.Publisher),
+                    entry.AppUserModelId ?? ""));
             }
             catch
             {
-
             }
         }
 
@@ -40,5 +73,8 @@ public static class StoreAppCatalog
             .GroupBy(a => a.FamilyName, StringComparer.OrdinalIgnoreCase)
             .Select(g => g.First())
             .ToList();
+#else
+        return Array.Empty<StoreAppInfo>();
+#endif
     }
 }

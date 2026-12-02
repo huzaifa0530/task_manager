@@ -11,7 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTOs\Peromomance\u\" />
+    <Folder Include="DTOs\window\Peromomance\u\" />
   </ItemGroup>
 
 </Project>

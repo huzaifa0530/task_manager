@@ -1,7 +1,7 @@
 ﻿
 using System.Runtime.InteropServices;
 
-namespace WindowsSystemManager.Infrastructure.Services.Performance.CPU;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Cpu;
 
 public sealed class CpuSystemStatisticsService
 {

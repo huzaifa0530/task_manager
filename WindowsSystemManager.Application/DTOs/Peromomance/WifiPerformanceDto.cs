@@ -1,4 +1,4 @@
-﻿namespace WindowsSystemManager.Application.DTOs.Performance.Network;
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
 
 public sealed class WifiPerformanceDto
 {

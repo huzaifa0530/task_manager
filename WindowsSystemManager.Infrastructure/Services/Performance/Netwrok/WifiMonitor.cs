@@ -3,7 +3,7 @@ using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Extensions.Hosting;
-namespace WindowsSystemManager.Infrastructure.Services.Performance.Network;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Netwrok;
 
 public sealed class WifiMonitor : BackgroundService
 {

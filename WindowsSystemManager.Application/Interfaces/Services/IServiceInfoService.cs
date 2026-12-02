@@ -1,5 +1,4 @@
-﻿
-using WindowsSystemManager.Application.DTOs.Services;
+﻿using WindowsSystemManager.Application.DTOs.Services;
 
 namespace WindowsSystemManager.Application.Interfaces.Services
 {

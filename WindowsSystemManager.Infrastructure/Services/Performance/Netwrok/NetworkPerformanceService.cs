@@ -1,6 +1,8 @@
-﻿using WindowsSystemManager.Application.DTOs.Performance.Network;
-using WindowsSystemManager.Application.Interfaces.Performance;
-namespace WindowsSystemManager.Infrastructure.Services.Performance.Network;
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Netwrok;
 
 public sealed class NetworkPerformanceService : INetworkPerformanceService
 {

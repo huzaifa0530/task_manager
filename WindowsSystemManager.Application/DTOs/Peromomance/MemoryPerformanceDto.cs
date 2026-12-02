@@ -1,5 +1,4 @@
-﻿
-namespace WindowsSystemManager.Application.DTOs.Performance.Memory;
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
 
 public sealed class MemoryPerformanceDto
 {

@@ -2,7 +2,9 @@
 using System.Runtime.InteropServices;
 using Microsoft.Extensions.Hosting;
 namespace WindowsSystemManager.Infrastructure.Services.Performance.Memory;
+
 using System.Diagnostics;
+
 public sealed class MemoryMonitor : BackgroundService
 {
     private readonly MemoryMetricCache _cache;

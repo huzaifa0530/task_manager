@@ -1,7 +1,8 @@
-﻿using WindowsSystemManager.Application.DTOs.Peromomance.Users;
-using WindowsSystemManager.Application.Interfaces.Perfomance;
+﻿using WindowsSystemManager.Application.DTOs.User;
 using WindowsSystemManager.Application.Interfaces.Processes;
-namespace WindowsSystemManager.Infrastructure.Services.Performance.Users;
+using WindowsSystemManager.Application.Interfaces.User;
+using WindowsSystemManager.Application.Interfaces.User;
+namespace WindowsSystemManager.Infrastructure.Services.Processes.User;
 
 public sealed class UserPerformanceService : IUserPerformanceService
 {

@@ -1,4 +1,4 @@
-﻿namespace WindowsSystemManager.Application.DTOs.Peromomance.Users;
+﻿namespace WindowsSystemManager.Application.DTOs.User;
 
 public sealed class UserPerformanceDto
 {

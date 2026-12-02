@@ -1,5 +1,5 @@
 ﻿using System.Collections.Concurrent;
-namespace WindowsSystemManager.Infrastructure.Services.Performance.GPU;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Gpu;
 
 public sealed class GpuHistoryCache
 {

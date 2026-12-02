@@ -1,5 +1,4 @@
-﻿
-namespace WindowsSystemManager.Application.DTOs.Peromomance.AppHistory;
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance.AppHistory;
 public sealed class AppHistoryDto
 {
     public string Name { get; set; } = "";

@@ -2,7 +2,7 @@
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-namespace WindowsSystemManager.Infrastructure.Services.Performance.GPU;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Gpu;
 
 public sealed class GpuMonitor : BackgroundService
 {

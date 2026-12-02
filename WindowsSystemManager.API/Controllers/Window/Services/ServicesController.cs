@@ -2,7 +2,7 @@
 using WindowsSystemManager.Application.DTOs.Services;
 using WindowsSystemManager.Application.Interfaces.Services;
 
-namespace WindowsSystemManager.API.Controllers
+namespace WindowsSystemManager.API.Controllers.Window.Services
 {
     [Route("api/[controller]")]
     [ApiController]

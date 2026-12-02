@@ -1,5 +1,4 @@
-﻿
-using WindowsSystemManager.Application.DTOs.Peromomance.AppHistory;
+﻿using WindowsSystemManager.Application.DTOs.Peromomance.AppHistory;
 
 namespace WindowsSystemManager.Application.Interfaces.Perfomance;
 

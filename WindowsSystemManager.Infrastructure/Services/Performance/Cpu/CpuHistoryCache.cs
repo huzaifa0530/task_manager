@@ -1,7 +1,7 @@
 ﻿
 using System.Collections.Concurrent;
 
-namespace WindowsSystemManager.Infrastructure.Services.Performance.CPU;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Cpu;
 
 public sealed class CpuHistoryCache
 {

@@ -1,6 +1,7 @@
-﻿using WindowsSystemManager.Application.DTOs.Performance.GPU;
-using WindowsSystemManager.Application.Interfaces.Performance;
-namespace WindowsSystemManager.Infrastructure.Services.Performance.GPU;
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.Infrastructure.Services.Performance.Gpu;
 
 public sealed class GpuPerformanceService : IGpuPerformanceService
 {

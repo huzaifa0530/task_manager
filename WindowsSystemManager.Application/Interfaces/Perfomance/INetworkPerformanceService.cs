@@ -1,5 +1,7 @@
-﻿using WindowsSystemManager.Application.DTOs.Performance.Network;
-namespace WindowsSystemManager.Application.Interfaces.Performance;
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
 
 public interface INetworkPerformanceService
 {

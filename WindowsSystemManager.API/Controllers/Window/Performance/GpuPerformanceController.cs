@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using WindowsSystemManager.Application.Interfaces.Performance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
 
-namespace WindowsSystemManager.API.Controllers.Performance;
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
 
 [ApiController]
 [Route("api/[controller]")]
