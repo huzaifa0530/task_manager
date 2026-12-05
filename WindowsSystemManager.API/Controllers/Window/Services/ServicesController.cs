@@ -1,30 +1,63 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using WindowsSystemManager.Application.DTOs.Services;
 using WindowsSystemManager.Application.Interfaces.Services;
 
-namespace WindowsSystemManager.API.Controllers.Window.Services
+namespace WindowsSystemManager.API.Controllers.Window.Services;
+
+[Route("api/[controller]")]
+[ApiController]
+public class ServicesController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ServicesController : ControllerBase
+    private readonly IServiceControlService _serviceControlService;
+
+    public ServicesController(IServiceControlService serviceControlService)
     {
-        private readonly IServiceInfoService _serviceInfoService;
+        _serviceControlService = serviceControlService;
+    }
 
-        public ServicesController(IServiceInfoService serviceInfoService)
+
+
+    [HttpGet("{name}/current")]
+    public async Task<IActionResult> GetCurrent(
+        string name,
+        CancellationToken ct)
+    {
+        var result = await _serviceControlService.GetCurrent(name, ct);
+
+        return ToActionResult(result);
+    }
+
+    [HttpPost("{name}/actions/{action}")]
+    public async Task<IActionResult> Execute(
+        string name,
+        string action,
+        CancellationToken ct)
+    {
+        if (!Enum.TryParse<ServiceAction>(action, true, out var serviceAction) ||
+            !Enum.IsDefined(serviceAction))
         {
-            _serviceInfoService = serviceInfoService;
+            return BadRequest("Invalid service action. Use Start, Stop, or Restart.");
         }
 
-        [HttpGet]
-        public async Task<List<ServiceDto>> GetAll(CancellationToken ct)
-            => await _serviceInfoService.GetAllServices(ct);
+        var result = await _serviceControlService.Execute(
+            name,
+            serviceAction,
+            ct);
 
-        // GET api/services/{name}
-        [HttpGet("{name}")]
-        public async Task<ActionResult<ServiceDto>> GetByName(string name, CancellationToken ct)
+        return ToActionResult(result);
+    }
+
+    private IActionResult ToActionResult(ServiceActionResult result)
+    {
+        return result.Error switch
         {
-            var service = await _serviceInfoService.GetServiceByName(name, ct);
-            return service is null ? NotFound() : Ok(service);
-        }
+            ServiceActionError.None => Ok(result),
+            ServiceActionError.InvalidName => BadRequest(result),
+            ServiceActionError.NotFound => NotFound(result),
+            ServiceActionError.AccessDenied => StatusCode(403, result),
+            ServiceActionError.Timeout => StatusCode(408, result),
+            _ => StatusCode(500, result)
+        };
     }
 }

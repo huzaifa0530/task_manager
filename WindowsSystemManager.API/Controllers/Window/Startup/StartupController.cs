@@ -1,5 +1,4 @@
-﻿// Project: WindowsSystemManager.API
-// Path:    Controllers/StartupController.cs  (new file)
+﻿
 using Microsoft.AspNetCore.Mvc;
 using WindowsSystemManager.Application.DTOs.Startup;
 using WindowsSystemManager.Application.Interfaces.Startup;
@@ -22,9 +21,7 @@ namespace WindowsSystemManager.API.Controllers.Window.Startup
         public async Task<List<StartupItemDto>> GetAll(CancellationToken ct)
             => await _startupService.GetStartupItems(ct);
 
-        // TEMPORARY: shows the start of the raw Windows startup-measurement file, so the
-        // High/Medium/Low logic can be built from its real format. Delete this method afterwards.
-        // Run the API as Administrator.
+   
         [HttpGet("debug-xml")]
         public IActionResult DebugXml()
         {

@@ -1,0 +1,137 @@
+ 
+===== WindowsSystemManager.Application\Interfaces\Startup\IStartupService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Startup;
+namespace WindowsSystemManager.Application.Interfaces.Startup
+{
+    public interface IStartupService
+    {
+        Task<List<StartupItemDto>> GetStartupItems(CancellationToken ct = default);
+    }
+} 
+===== WindowsSystemManager.Application\Interfaces\Perfomance\IAppHistoryService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance.AppHistory;
+
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
+public interface IAppHistoryService
+{
+    Task<IReadOnlyList<AppHistoryDto>> GetAppHistoryAsync(CancellationToken ct = default);
+} 
+===== WindowsSystemManager.Application\DTOs\StartUp\StartupItemDto.cs ===== 
+﻿namespace WindowsSystemManager.Application.DTOs.Startup;
+
+public sealed class StartupItemDto
+{
+    public string Name { get; set; } = "";
+    public string Publisher { get; set; } = "";
+
+    public string Status { get; set; } = "Enabled";
+    public string StartupImpact { get; set; } = "Not measured";
+
+    public string StartupType { get; set; } = "";
+    public string Command { get; set; } = "";
+    public string Location { get; set; } = "";
+} 
+===== WindowsSystemManager.Application\DTOs\Peromomance\AppHistory\AppHistoryDto.cs ===== 
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance.AppHistory;
+public sealed class AppHistoryDto
+{
+    public string Name { get; set; } = "";
+    public string CpuTime { get; set; } = "0:00:00";
+    public double CpuTimeSeconds { get; set; }
+    public string Network { get; set; } = "0.0 MB";
+    public long NetworkBytes { get; set; }
+    public string MeteredNetwork { get; set; } = "0.0 MB";
+    public long MeteredNetworkBytes { get; set; }
+    public string TileUpdates { get; set; } = "0.0 MB";
+    public long TileUpdateBytes { get; set; }
+} 
+===== WindowsSystemManager.API\Controllers\Window\Startup\StartupController.cs ===== 
+﻿// Project: WindowsSystemManager.API
+// Path:    Controllers/StartupController.cs  (new file)
+using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.DTOs.Startup;
+using WindowsSystemManager.Application.Interfaces.Startup;
+
+namespace WindowsSystemManager.API.Controllers.Window.Startup
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class StartupController : ControllerBase
+    {
+        private readonly IStartupService _startupService;
+
+        public StartupController(IStartupService startupService)
+        {
+            _startupService = startupService;
+        }
+
+        // GET api/startup
+        [HttpGet]
+        public async Task<List<StartupItemDto>> GetAll(CancellationToken ct)
+            => await _startupService.GetStartupItems(ct);
+
+   
+        [HttpGet("debug-xml")]
+        public IActionResult DebugXml()
+        {
+            const string folder = @"C:\Windows\System32\WDI\LogFiles\StartupInfo";
+
+            try
+            {
+                if (!Directory.Exists(folder))
+                    return Content($"Folder not found: {folder}", "text/plain");
+
+                var sid = System.Security.Principal.WindowsIdentity.GetCurrent().User?.Value ?? "";
+
+                var files = Directory.GetFiles(folder, "*.xml")
+                    .OrderByDescending(f => System.IO.File.GetLastWriteTimeUtc(f))
+                    .ToList();
+
+                var mine = files
+                    .Where(f => Path.GetFileName(f).StartsWith(sid, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                var pick = (mine.Count > 0 ? mine : files).FirstOrDefault();
+                if (pick is null)
+                    return Content($"No .xml files in {folder}", "text/plain");
+
+                string text;
+                using (var fs = new FileStream(pick, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                using (var reader = new StreamReader(fs))
+                    text = reader.ReadToEnd();
+
+                var header =
+                    $"Current user SID: {sid}\n" +
+                    $"Files found: {string.Join(", ", files.Select(Path.GetFileName))}\n" +
+                    $"File shown: {Path.GetFileName(pick)} (total {text.Length} characters)\n" +
+                    "----- first 6000 characters -----\n";
+
+                return Content(header + (text.Length > 6000 ? text[..6000] : text), "text/plain");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                return Content("Access denied. Start the API as Administrator and try again.", "text/plain");
+            }
+        }
+    }
+} 
+===== WindowsSystemManager.API\Controllers\Window\Performance\AppHistoryController.cs ===== 
+﻿
+using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
+
+[ApiController]
+[Route("api/performance/app-history")]
+public sealed class AppHistoryController : ControllerBase
+{
+    private readonly IAppHistoryService _service;
+
+    public AppHistoryController(IAppHistoryService service) => _service = service;
+
+    [HttpGet]
+    public async Task<IActionResult> Get(CancellationToken ct)
+        => Ok(await _service.GetAppHistoryAsync(ct));
+}

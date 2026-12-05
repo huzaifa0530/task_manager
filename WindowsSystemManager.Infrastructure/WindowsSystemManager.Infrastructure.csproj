@@ -20,8 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Services\Processes\NewFolder\" />
-    <Folder Include="Services\Processes\User\NewFolder\" />
+    <Folder Include="Services\Window\Processes\NewFolder\" />
+    <Folder Include="Services\Window\Processes\User\NewFolder\" />
   </ItemGroup>
 
 </Project>

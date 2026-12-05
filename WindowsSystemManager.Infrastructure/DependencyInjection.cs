@@ -5,25 +5,31 @@ using WindowsSystemManager.Application.Interfaces.Processes;
 using WindowsSystemManager.Application.Interfaces.Services;
 using WindowsSystemManager.Application.Interfaces.Startup;
 using WindowsSystemManager.Application.Interfaces.User;
+using WindowsSystemManager.Infrastructure.Services.Linux.AppHistory;
+using WindowsSystemManager.Infrastructure.Services.Linux.Details;
 using WindowsSystemManager.Infrastructure.Services.Linux.Processes;
-using WindowsSystemManager.Infrastructure.Services.Performance;
-using WindowsSystemManager.Infrastructure.Services.Performance.AppHistory;
-using WindowsSystemManager.Infrastructure.Services.Performance.Cpu;
-using WindowsSystemManager.Infrastructure.Services.Performance.Disk;
-using WindowsSystemManager.Infrastructure.Services.Performance.Gpu;
-using WindowsSystemManager.Infrastructure.Services.Performance.Memory;
-using WindowsSystemManager.Infrastructure.Services.Performance.Netwrok;
-using WindowsSystemManager.Infrastructure.Services.Processes;
-using WindowsSystemManager.Infrastructure.Services.Processes.Cpu;
-using WindowsSystemManager.Infrastructure.Services.Processes.Detail;
-using WindowsSystemManager.Infrastructure.Services.Processes.Disk;
-using WindowsSystemManager.Infrastructure.Services.Processes.Gpu;
-using WindowsSystemManager.Infrastructure.Services.Processes.Memory;
-using WindowsSystemManager.Infrastructure.Services.Processes.Network;
-using WindowsSystemManager.Infrastructure.Services.Processes.Power;
-using WindowsSystemManager.Infrastructure.Services.Processes.User;
-using WindowsSystemManager.Infrastructure.Services.Startup;
-using WindowsSystemManager.Infrastructure.Services.WindowsServices;
+using WindowsSystemManager.Infrastructure.Services.Linux.Services;
+using WindowsSystemManager.Infrastructure.Services.Linux.Startup;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance.AppHistory;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance.Cpu;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance.Disk;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance.Gpu;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance.Memory;
+using WindowsSystemManager.Infrastructure.Services.Window.Performance.Netwrok;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Detail;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Detail;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Disk;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Gpu;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Memory;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Network;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.Power;
+using WindowsSystemManager.Infrastructure.Services.Window.Processes.User;
+using WindowsSystemManager.Infrastructure.Services.Window.Startup;
+using WindowsSystemManager.Infrastructure.Services.Window.WindowsServices;
+using WindowsSystemManager.Infrastructure.Services.Window.WindowsServices;
 
 namespace WindowsSystemManager.Infrastructure
 {
@@ -36,7 +42,30 @@ namespace WindowsSystemManager.Infrastructure
             {
                 // Linux services
                 services.AddScoped<IProcessService, LinuxProcessService>();
+                services.AddSingleton<LinuxProcessDiskMonitor>();
 
+
+
+                // Details tab
+                services.AddSingleton<LinuxProcessDetailsReader>();
+                services.AddSingleton<ProcessDetailsCache>();
+                services.AddHostedService<LinuxProcessDetailsBackgroundMonitor>();
+                services.AddScoped<IProcessDetailsService, ProcessDetailsService>();
+
+                // Services tab
+                services.AddSingleton<LinuxServiceReader>();
+                services.AddSingleton<ServicesCache>();
+                services.AddHostedService<LinuxServicesBackgroundMonitor>();
+                services.AddScoped<IServiceInfoService, ServiceInfoService>();
+
+                // Startup tab
+                services.AddSingleton<IStartupService, LinuxStartupService>();
+
+                // App history tab
+                services.AddSingleton<LinuxAppHistoryTracker>();
+                services.AddHostedService(provider =>
+                    provider.GetRequiredService<LinuxAppHistoryTracker>());
+                services.AddScoped<IAppHistoryService, LinuxAppHistoryService>();
                 return services;
             }
 
@@ -79,9 +108,9 @@ namespace WindowsSystemManager.Infrastructure
                 services.AddSingleton<CpuSystemStatisticsService>();
 
                 services.AddSingleton<GpuHistoryCache>();
-                services.AddSingleton<Services.Performance.Gpu.GpuMonitor>();
+                services.AddSingleton<Services.Window.Performance.Gpu.GpuMonitor>();
                 services.AddHostedService(provider =>
-                    provider.GetRequiredService<Services.Performance.Gpu.GpuMonitor>());
+                    provider.GetRequiredService<Services.Window.Performance.Gpu.GpuMonitor>());
 
                 services.AddSingleton<GpuHardwareInfoService>();
                 services.AddScoped<IGpuPerformanceService, GpuPerformanceService>();

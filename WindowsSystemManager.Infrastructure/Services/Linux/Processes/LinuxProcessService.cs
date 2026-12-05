@@ -10,10 +10,19 @@ namespace WindowsSystemManager.Infrastructure.Services.Linux.Processes;
 
 public sealed class LinuxProcessService : IProcessService
 {
+    private readonly LinuxProcessDiskMonitor _diskMonitor;
+    private readonly ILogger<LinuxProcessService> _logger;
+
+    public LinuxProcessService(
+        LinuxProcessDiskMonitor diskMonitor,
+        ILogger<LinuxProcessService> logger)
+    {
+        _diskMonitor = diskMonitor;
+        _logger = logger;
+    }
     private const string ProcPath = "/proc";
     private const int ScClockTicks = 2;
 
-    private readonly ILogger<LinuxProcessService> _logger;
 
     private readonly ConcurrentDictionary<int, ProcessSnapshot> _cpuCache = new();
 
@@ -35,10 +44,6 @@ public sealed class LinuxProcessService : IProcessService
     private static readonly Lazy<Dictionary<uint, string>> Users =
         new(ReadUsers);
 
-    public LinuxProcessService(ILogger<LinuxProcessService> logger)
-    {
-        _logger = logger;
-    }
 
     [DllImport("libc", EntryPoint = "sysconf", SetLastError = true)]
     private static extern long Sysconf(int name);
@@ -90,7 +95,7 @@ public sealed class LinuxProcessService : IProcessService
                 if (!activeProcessIds.Contains(cachedId))
                     _cpuCache.TryRemove(cachedId, out _);
             }
-
+            _diskMonitor.CleanupInactive(activeProcessIds);
             processes = processes
                 .OrderByDescending(p => p.CPU)
                 .ToList();
@@ -199,7 +204,8 @@ public sealed class LinuxProcessService : IProcessService
             "I" => "Idle",
             _ => "Unknown"
         };
-
+        (double diskReadMBps, double diskWriteMBps) =
+           _diskMonitor.GetDiskUsage(processId, startTicks);
         return new ProcessDto
         {
             ProcessId = processId,
@@ -220,8 +226,8 @@ public sealed class LinuxProcessService : IProcessService
 
             username = username,
 
-            DiskReadMBps = 0,
-            DiskWriteMBps = 0,
+            DiskReadMBps = diskReadMBps,
+            DiskWriteMBps = diskWriteMBps,
             NetworkUploadBytesPerSecond = 0,
             NetworkDownloadBytesPerSecond = 0,
             GPUUsagePercentage = 0,
