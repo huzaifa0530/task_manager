@@ -11,4 +11,5 @@ public sealed class StartupItemDto
     public string StartupType { get; set; } = "";
     public string Command { get; set; } = "";
     public string Location { get; set; } = "";
+    public string Id { get; set; } = "";
 }

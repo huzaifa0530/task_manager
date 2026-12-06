@@ -5,8 +5,16 @@ using WindowsSystemManager.Application.Interfaces.Processes;
 using WindowsSystemManager.Application.Interfaces.Services;
 using WindowsSystemManager.Application.Interfaces.Startup;
 using WindowsSystemManager.Application.Interfaces.User;
+using WindowsSystemManager.Infrastructure.Services.Common;
 using WindowsSystemManager.Infrastructure.Services.Linux.AppHistory;
 using WindowsSystemManager.Infrastructure.Services.Linux.Details;
+using WindowsSystemManager.Infrastructure.Services.Linux.Gpu;
+using WindowsSystemManager.Infrastructure.Services.Linux.Performance;
+using WindowsSystemManager.Infrastructure.Services.Linux.Performance.Cpu;
+using WindowsSystemManager.Infrastructure.Services.Linux.Performance.Disk;
+using WindowsSystemManager.Infrastructure.Services.Linux.Performance.Gpu;
+using WindowsSystemManager.Infrastructure.Services.Linux.Performance.Memory;
+using WindowsSystemManager.Infrastructure.Services.Linux.Performance.Network;
 using WindowsSystemManager.Infrastructure.Services.Linux.Processes;
 using WindowsSystemManager.Infrastructure.Services.Linux.Services;
 using WindowsSystemManager.Infrastructure.Services.Linux.Startup;
@@ -19,7 +27,6 @@ using WindowsSystemManager.Infrastructure.Services.Window.Performance.Memory;
 using WindowsSystemManager.Infrastructure.Services.Window.Performance.Netwrok;
 using WindowsSystemManager.Infrastructure.Services.Window.Processes;
 using WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu;
-using WindowsSystemManager.Infrastructure.Services.Window.Processes.Detail;
 using WindowsSystemManager.Infrastructure.Services.Window.Processes.Detail;
 using WindowsSystemManager.Infrastructure.Services.Window.Processes.Disk;
 using WindowsSystemManager.Infrastructure.Services.Window.Processes.Gpu;
@@ -43,7 +50,7 @@ namespace WindowsSystemManager.Infrastructure
                 // Linux services
                 services.AddScoped<IProcessService, LinuxProcessService>();
                 services.AddSingleton<LinuxProcessDiskMonitor>();
-
+                services.AddSingleton<LinuxProcessNetworkMonitor>();
 
 
                 // Details tab
@@ -66,6 +73,66 @@ namespace WindowsSystemManager.Infrastructure
                 services.AddHostedService(provider =>
                     provider.GetRequiredService<LinuxAppHistoryTracker>());
                 services.AddScoped<IAppHistoryService, LinuxAppHistoryService>();
+
+
+                services.AddSingleton<DrmFdinfoReader>();
+                services.AddSingleton<SysfsGpuReader>();
+                services.AddSingleton<NvmlClient>();
+                services.AddSingleton<LinuxGpuUsageCache>();
+                services.AddSingleton<LinuxGpuMonitor>();
+                services.AddHostedService(provider => provider.GetRequiredService<LinuxGpuMonitor>());
+
+                services.AddSingleton<LinuxPowerUsageMonitor>();
+                services.AddSingleton<LinuxProcessMemoryMonitor>();
+
+
+                services.AddSingleton<LinuxSystemCpuMonitor>();
+                services.AddSingleton<LinuxCpuHistoryCache>();
+                services.AddSingleton<LinuxCpuHardwareInfoService>();
+                services.AddSingleton<LinuxCpuSystemStatisticsService>();
+                services.AddHostedService<LinuxCpuPerformanceCollector>();
+                services.AddScoped<ISystemCpuPerformanceService, LinuxCpuPerformanceService>();
+
+                // Performance tab: Memory
+                services.AddSingleton<LinuxMemoryInfoReader>();
+                services.AddSingleton<LinuxMemoryMetricCache>();
+                services.AddSingleton<LinuxMemoryHardwareInfoService>();
+                services.AddHostedService<LinuxMemoryMonitor>();
+                services.AddScoped<IMemoryPerformanceService, LinuxMemoryPerformanceService>();
+
+                // Performance tab: Disk
+                services.AddSingleton<LinuxDiskStatsReader>();
+                services.AddSingleton<LinuxDiskMetricCache>();
+                services.AddSingleton<LinuxDiskHardwareInfoService>();
+                services.AddHostedService<LinuxDiskMonitor>();
+                services.AddScoped<IDiskPerformanceService, LinuxDiskPerformanceService>();
+
+                // Performance tab: shared
+                services.AddSingleton<LinuxPciIdsResolver>();
+
+                // Performance tab: GPU
+                services.AddSingleton<LinuxNvmlPerformanceReader>();
+                services.AddSingleton<LinuxGpuHardwareInfoService>();
+                services.AddSingleton<LinuxGpuMemoryReader>();
+                services.AddSingleton<LinuxGpuHistoryCache>();
+                services.AddHostedService<LinuxGpuPerformanceCollector>();
+                services.AddScoped<IGpuPerformanceService, LinuxGpuPerformanceService>();
+
+                // Performance tab: Network
+                services.AddSingleton<LinuxNetworkInterfaceSelector>();
+                services.AddSingleton<LinuxNetworkAdapterInfoReader>();
+                services.AddSingleton<LinuxWirelessInfoReader>();
+                services.AddSingleton<LinuxNetworkMonitor>();
+                services.AddHostedService(provider => provider.GetRequiredService<LinuxNetworkMonitor>());
+                services.AddScoped<INetworkPerformanceService, LinuxNetworkPerformanceService>();
+
+                services.AddScoped<IPerformanceHeaderService, PerformanceHeaderService>();
+
+                services.AddSingleton<IProcessActionService, ProcessActionService>();
+
+                services.AddScoped<IServiceControlService, LinuxServiceControlService>();
+                // Linux branch
+                services.AddSingleton<LinuxStartupStateWriter>();
                 return services;
             }
 
@@ -152,6 +219,11 @@ namespace WindowsSystemManager.Infrastructure
                 services.AddHostedService<ProcessDetailsBackgroundMonitor>();
                 services.AddScoped<IProcessDetailsService, ProcessDetailsService>();
 
+                services.AddSingleton<IProcessActionService, ProcessActionService>();
+                services.AddScoped<IServiceControlService, WindowsServiceControlService>();
+
+                // Windows branch
+                services.AddSingleton<StartupStateWriter>();
                 return services;
             }
 

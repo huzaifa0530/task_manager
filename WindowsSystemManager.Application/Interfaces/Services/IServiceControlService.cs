@@ -5,7 +5,6 @@ using WindowsSystemManager.Application.DTOs.Services;
 
 namespace WindowsSystemManager.Application.Interfaces.Services
 {
-{
     public enum ServiceAction { Start, Stop, Restart }
 
     public enum ServiceActionError { None, InvalidName, NotFound, AccessDenied, Timeout, Failed }

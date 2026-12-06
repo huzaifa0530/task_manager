@@ -1,10 +1,32 @@
-﻿using WindowsSystemManager.Application.DTOs.Startup;
+﻿
+using WindowsSystemManager.Application.DTOs.Startup;
 using WindowsSystemManager.Application.Interfaces.Startup;
 
 namespace WindowsSystemManager.Infrastructure.Services.Linux.Startup;
 
 public sealed class LinuxStartupService : IStartupService
 {
+    private readonly LinuxStartupStateWriter _writer;
+
+    public LinuxStartupService(LinuxStartupStateWriter writer)
+    {
+        _writer = writer;
+    }
+
+    public Task SetStartupEnabledAsync(
+        string id,
+        string startupType,
+        string location,
+        bool enabled,
+        CancellationToken ct = default)
+    {
+        ct.ThrowIfCancellationRequested();
+
+        _writer.Set(location, enabled);
+
+        return Task.CompletedTask;
+    }
+
     public Task<List<StartupItemDto>> GetStartupItems(CancellationToken ct = default)
     {
         string? configHome = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME");
@@ -62,6 +84,7 @@ public sealed class LinuxStartupService : IStartupService
 
             return new StartupItemDto
             {
+                Id = e.Key,
                 Name = v.GetValueOrDefault("Name") ?? Path.GetFileNameWithoutExtension(e.Key),
                 Publisher = "",
                 Status = disabled ? "Disabled" : "Enabled",

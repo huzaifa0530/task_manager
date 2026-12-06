@@ -14,7 +14,6 @@ public sealed class AppHistoryService : IAppHistoryService
 
     public async Task<IReadOnlyList<AppHistoryDto>> GetAppHistoryAsync(CancellationToken ct = default)
     {
-        // Only the very first request after startup waits; later requests return instantly from the cache.
         await _cache.WaitUntilReadyAsync(ct);
         return _cache.Get();
     }

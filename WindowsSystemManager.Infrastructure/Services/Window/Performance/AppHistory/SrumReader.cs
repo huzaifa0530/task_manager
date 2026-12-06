@@ -1,9 +1,4 @@
-﻿// Project: WindowsSystemManager.Infrastructure
-// Path:    Services/Performance/AppHistory/SrumReader.cs
-// NuGet:   Microsoft.Database.ManagedEsent --version 2.0.4
-// Requires: Windows + the API process running as Administrator.
-// Only packaged (Store) apps are returned, like Task Manager's "App history" tab.
-// NOT compiled or tested here.
+﻿
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;

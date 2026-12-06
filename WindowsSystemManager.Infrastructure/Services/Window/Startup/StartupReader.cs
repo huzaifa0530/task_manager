@@ -24,7 +24,6 @@ public sealed class StartupReader
 
         if (!OperatingSystem.IsWindows()) return items;
 
-        // (hive, view, label used for display, StartupApproved subkey name)
         ReadRunKey(items, RegistryHive.CurrentUser, RegistryView.Registry64, "HKCU", "Run");
         ReadRunKey(items, RegistryHive.LocalMachine, RegistryView.Registry64, "HKLM", "Run");
         ReadRunKey(items, RegistryHive.LocalMachine, RegistryView.Registry32, "HKLM (32-bit)", "Run32");
@@ -34,10 +33,7 @@ public sealed class StartupReader
 
         ReadStoreAppTasks(items);
 
-        // Startup impact:
-        //   Disabled entries            -> "None"
-        //   Enabled, found in boot data -> High / Medium / Low
-        //   Enabled, not found          -> "Not measured" (has not run at a boot yet, or no .exe to match)
+
         var usage = StartupImpactReader.Load();
 
         foreach (var item in items)
@@ -62,7 +58,6 @@ public sealed class StartupReader
             .ToList();
     }
 
-    // ---------- registry Run keys ----------
     private static void ReadRunKey(List<StartupItemDto> items, RegistryHive hive, RegistryView view,
                                    string label, string approvedName)
     {
@@ -84,6 +79,7 @@ public sealed class StartupReader
 
                 items.Add(new StartupItemDto
                 {
+                    Id = valueName,
                     Name = !string.IsNullOrWhiteSpace(info.Description) ? info.Description : valueName,
                     Publisher = info.Company,
                     Status = IsEnabled(approvedName, valueName) ? "Enabled" : "Disabled",
@@ -96,11 +92,9 @@ public sealed class StartupReader
         }
         catch
         {
-            // Key not readable: skip it.
         }
     }
 
-    // ---------- Startup folders ----------
     private static void ReadFolder(List<StartupItemDto> items, string folder)
     {
         if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder)) return;
@@ -127,6 +121,7 @@ public sealed class StartupReader
 
             items.Add(new StartupItemDto
             {
+                Id = fileName,
                 Name = !string.IsNullOrWhiteSpace(info.Description)
                     ? info.Description
                     : Path.GetFileNameWithoutExtension(file),
@@ -162,7 +157,6 @@ public sealed class StartupReader
 
             foreach (var family in root.GetSubKeyNames())
             {
-                // Only visible Store apps; ignores other data stored under the same key.
                 if (!apps.TryGetValue(family, out var app)) continue;
 
                 using var familyKey = root.OpenSubKey(family);
@@ -175,6 +169,7 @@ public sealed class StartupReader
 
                     items.Add(new StartupItemDto
                     {
+                        Id = taskId,
                         Name = app.DisplayName,
                         Publisher = app.Publisher,
                         Status = state is 2 or 4 ? "Enabled" : "Disabled",
@@ -190,14 +185,9 @@ public sealed class StartupReader
         }
         catch
         {
-            // Registry or package list not readable: skip Store app tasks.
         }
     }
 
-    // ---------- Enabled / Disabled ----------
-    // StartupApproved values are binary. The first byte holds the switch:
-    // 02 / 06 = enabled, 03 / 07 = disabled (bit 0 set = disabled). No entry = enabled.
-    // Task Manager writes to the current-user key first, so that one wins.
     private static bool IsEnabled(string approvedSubKey, string valueName)
     {
         if (!OperatingSystem.IsWindows()) return true;
@@ -211,12 +201,11 @@ public sealed class StartupReader
                 if (key?.GetValue(valueName) is byte[] data && data.Length > 0)
                     return (data[0] & 1) == 0;
             }
-            catch { /* ignore and try the next hive */ }
+            catch {  }
         }
         return true;
     }
 
-    // ---------- helpers ----------
     private static (string Description, string Company) GetFileInfo(string? path)
     {
         if (string.IsNullOrEmpty(path) || !File.Exists(path)) return ("", "");
@@ -228,9 +217,7 @@ public sealed class StartupReader
         catch { return ("", ""); }
     }
 
-    // Finds the .exe inside a command line such as:
-    //   "C:\Program Files\App\app.exe" --background
-    //   C:\Windows\system32\SecurityHealthSystray.exe
+
     private static string? ExtractExePath(string command)
     {
         var cmd = Environment.ExpandEnvironmentVariables(command.Trim());
@@ -245,7 +232,6 @@ public sealed class StartupReader
 
         if (File.Exists(cmd)) return cmd;
 
-        // Unquoted path followed by arguments: try the longest prefix that exists.
         var parts = cmd.Split(' ');
         for (int i = parts.Length - 1; i >= 1; i--)
         {
@@ -255,7 +241,6 @@ public sealed class StartupReader
         return null;
     }
 
-    // Reads a .lnk shortcut through the built-in Windows scripting object.
     private static (string? Target, string? Arguments) ResolveShortcut(string lnkPath)
     {
         object? shell = null;

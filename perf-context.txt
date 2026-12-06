@@ -1,0 +1,942 @@
+ 
+===== WindowsSystemManager.Application\Interfaces\Perfomance\IMemoryPerformanceService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
+
+public interface IMemoryPerformanceService
+{
+    MemoryPerformanceDto GetMemoryPerformance();
+} 
+===== WindowsSystemManager.Application\Interfaces\Perfomance\INetworkPerformanceService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
+
+public interface INetworkPerformanceService
+{
+    WifiPerformanceDto GetWifiPerformance();
+} 
+===== WindowsSystemManager.Application\Interfaces\Perfomance\IGpuPerformanceService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
+
+public interface IGpuPerformanceService
+{
+    Task<GpuPerformanceDto> GetGpuPerformanceAsync();
+} 
+===== WindowsSystemManager.Application\DTOs\Peromomance\MemoryPerformanceDto.cs ===== 
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
+
+public sealed class MemoryPerformanceDto
+{
+    public double TotalMemoryGB { get; set; }
+    public double UsedMemoryGB { get; set; }
+    public double AvailableMemoryGB { get; set; }
+    public double UsagePercentage { get; set; }
+    public double CommittedGB { get; set; }
+    public double CommitLimitGB { get; set; }
+    public double CachedGB { get; set; }
+    public double PagedPoolGB { get; set; }
+    public double NonPagedPoolGB { get; set; }
+    public double HardwareReservedGB { get; set; }
+    public int SpeedMHz { get; set; }
+    public int ConfiguredSpeedMHz { get; set; }
+    public int SlotsUsed { get; set; }
+    public int TotalSlots { get; set; }
+    public string FormFactor { get; set; } = "Unknown";
+    public double CompressedMemoryGB { get; set; }
+    public List<MemoryHistoryDto> History { get; set; } = new();
+}
+public sealed class MemoryHistoryDto
+{
+    public DateTime Timestamp { get; set; }
+    public double UsagePercentage { get; set; }
+    public double UsedMemoryGB { get; set; }
+}
+ 
+===== WindowsSystemManager.Application\DTOs\Peromomance\WifiPerformanceDto.cs ===== 
+﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
+
+public sealed class WifiPerformanceDto
+{
+    public string AdapterName { get; set; } = "Unavailable";
+    public string AdapterModel { get; set; } = "Unavailable";
+    public string? SSID { get; set; }
+    public string? ConnectionType { get; set; }
+    public string? IPv4 { get; set; }
+    public string? IPv6 { get; set; }
+    public int? SignalStrength { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+    public List<WifiThroughputSampleDto> History { get; set; } = new();
+}
+public sealed class WifiThroughputSampleDto
+{
+    public DateTime Timestamp { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+} 
+===== WindowsSystemManager.API\Controllers\Window\Performance\MemoryPerformanceController.cs ===== 
+﻿using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class MemoryPerformanceController : ControllerBase
+{
+    private readonly IMemoryPerformanceService _service;
+    public MemoryPerformanceController(IMemoryPerformanceService service) => _service = service;
+    [HttpGet]
+    public IActionResult GetMemoryPerformance() => Ok(_service.GetMemoryPerformance());
+} 
+===== WindowsSystemManager.API\Controllers\Window\Performance\NetworkPerformanceController.cs ===== 
+﻿using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class NetworkPerformanceController : ControllerBase
+{
+    private readonly INetworkPerformanceService _networkPerformanceService;
+    public NetworkPerformanceController(INetworkPerformanceService networkPerformanceService)
+    {
+        _networkPerformanceService = networkPerformanceService;
+    }
+    [HttpGet("wifi")]
+    public ActionResult<WifiPerformanceDto> GetWifiPerformance()
+    {
+        return Ok(_networkPerformanceService.GetWifiPerformance());
+    }
+} 
+===== WindowsSystemManager.API\Controllers\Window\Performance\GpuPerformanceController.cs ===== 
+﻿using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class GpuPerformanceController : ControllerBase
+{
+    private readonly IGpuPerformanceService _gpuPerformanceService;
+
+    public GpuPerformanceController(IGpuPerformanceService gpuPerformanceService)
+    {
+        _gpuPerformanceService = gpuPerformanceService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetGpuPerformance()
+    {
+        var result = await _gpuPerformanceService.GetGpuPerformanceAsync();
+        return Ok(result);
+    }
+} 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\MemoryHardwareInfoService.cs ===== 
+﻿using System.Management;
+using System.Runtime.InteropServices;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Memory;
+
+public sealed class MemoryHardwareInfoService
+{
+    public MemoryHardwareInfo GetHardwareInfo()
+    {
+        var result = new MemoryHardwareInfo();
+        try
+        {
+            if (GetPhysicallyInstalledSystemMemory(out ulong installedKb))
+                result.InstalledMemoryBytes = installedKb * 1024;
+        }
+        catch
+        {
+        }
+        try
+        {
+            using var searcher = new ManagementObjectSearcher("SELECT Capacity, Speed, ConfiguredClockSpeed, FormFactor FROM Win32_PhysicalMemory");
+            foreach (ManagementObject item in searcher.Get())
+            {
+                ulong capacity = Convert.ToUInt64(item["Capacity"] ?? 0UL);
+                result.ModuleMemoryBytes += capacity;
+                if (item["Speed"] != null)
+                    result.SpeedMHz = Math.Max(result.SpeedMHz, Convert.ToInt32(item["Speed"]));
+                if (item["ConfiguredClockSpeed"] != null)
+                    result.ConfiguredSpeedMHz = Math.Max(result.ConfiguredSpeedMHz, Convert.ToInt32(item["ConfiguredClockSpeed"]));
+                if (capacity > 0) result.SlotsUsed++;
+                if (result.FormFactor == "Unknown" && item["FormFactor"] != null)
+                    result.FormFactor = GetFormFactor(Convert.ToInt32(item["FormFactor"]));
+            }
+        }
+        catch
+        {
+        }
+        try
+        {
+            using var searcher = new ManagementObjectSearcher("SELECT MemoryDevices FROM Win32_PhysicalMemoryArray");
+            foreach (ManagementObject item in searcher.Get())
+                result.TotalSlots += Convert.ToInt32(item["MemoryDevices"] ?? 0);
+        }
+        catch
+        {
+        }
+        if (result.InstalledMemoryBytes == 0)
+            result.InstalledMemoryBytes = result.ModuleMemoryBytes;
+        return result;
+    }
+    private static string GetFormFactor(int value) => value switch
+    {
+        8 => "DIMM",
+        12 => "SODIMM",
+        _ => "Unknown"
+    };
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetPhysicallyInstalledSystemMemory(out ulong totalMemoryInKilobytes);
+}
+public sealed class MemoryHardwareInfo
+{
+    public ulong InstalledMemoryBytes { get; set; }
+    public ulong ModuleMemoryBytes { get; set; }
+    public int SpeedMHz { get; set; }
+    public int ConfiguredSpeedMHz { get; set; }
+    public int SlotsUsed { get; set; }
+    public int TotalSlots { get; set; }
+    public string FormFactor { get; set; } = "Unknown";
+} 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\MemoryMetricCache.cs ===== 
+﻿
+using System.Collections.Concurrent;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Memory;
+
+public sealed class MemoryMetricCache
+{
+    private readonly ConcurrentQueue<MemoryHistorySample> _history = new();
+    private readonly object _lock = new();
+    private MemoryMetric _current = new();
+    public void Update(MemoryMetric metric)
+    {
+        lock (_lock)
+            _current = metric;
+        _history.Enqueue(new MemoryHistorySample
+        {
+            Timestamp = DateTime.UtcNow,
+            UsagePercentage = metric.UsagePercentage,
+            UsedMemoryBytes = metric.UsedMemoryBytes
+        });
+        while (_history.Count > 60)
+            _history.TryDequeue(out _);
+    }
+    public MemoryMetric GetCurrent()
+    {
+        lock (_lock)
+            return _current;
+    }
+    public List<MemoryHistorySample> GetHistory()
+    {
+        return _history.ToList();
+    }
+}
+public sealed class MemoryMetric
+{
+    public ulong TotalMemoryBytes { get; set; }
+    public ulong UsedMemoryBytes { get; set; }
+    public ulong AvailableMemoryBytes { get; set; }
+    public double UsagePercentage { get; set; }
+    public ulong CommittedMemoryBytes { get; set; }
+    public ulong CommitLimitBytes { get; set; }
+    public ulong CachedMemoryBytes { get; set; }
+    public ulong PagedPoolBytes { get; set; }
+    public ulong NonPagedPoolBytes { get; set; }
+    public ulong CompressedMemoryBytes { get; set; }
+}
+public sealed class MemoryHistorySample
+{
+    public DateTime Timestamp { get; set; }
+    public double UsagePercentage { get; set; }
+    public ulong UsedMemoryBytes { get; set; }
+}
+ 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\MemoryMonitor.cs ===== 
+﻿
+using System.Runtime.InteropServices;
+using Microsoft.Extensions.Hosting;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Memory;
+
+using System.Diagnostics;
+
+public sealed class MemoryMonitor : BackgroundService
+{
+    private readonly MemoryMetricCache _cache;
+    private IntPtr _query;
+    private readonly IntPtr[] _counters = new IntPtr[4];
+    private bool _pdhReady;
+    public MemoryMonitor(MemoryMetricCache cache)
+    {
+        _cache = cache;
+    }
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        InitializeCounters();
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(stoppingToken))
+            {
+                Collect();
+            }
+        }
+        finally
+        {
+            if (_query != IntPtr.Zero)
+            {
+                PdhCloseQuery(_query);
+                _query = IntPtr.Zero;
+            }
+        }
+    }
+    private void InitializeCounters()
+    {
+        if (PdhOpenQueryW(IntPtr.Zero, UIntPtr.Zero, out _query) != 0)
+            return;
+        string[] paths =
+        {
+            @"\Memory\Modified Page List Bytes",
+            @"\Memory\Standby Cache Reserve Bytes",
+            @"\Memory\Standby Cache Normal Priority Bytes",
+            @"\Memory\Standby Cache Core Bytes"
+        };
+        for (int i = 0; i < paths.Length; i++)
+        {
+            if (PdhAddEnglishCounterW(_query, paths[i], UIntPtr.Zero, out _counters[i]) != 0)
+            {
+                PdhCloseQuery(_query);
+                _query = IntPtr.Zero;
+                return;
+            }
+        }
+        _pdhReady = PdhCollectQueryData(_query) == 0;
+    }
+    private void Collect()
+    {
+        var status = new MemoryStatusEx
+        {
+            Length = (uint)Marshal.SizeOf<MemoryStatusEx>()
+        };
+        if (!GlobalMemoryStatusEx(ref status))
+            return;
+        ulong total = status.TotalPhys;
+        ulong available = status.AvailPhys;
+        ulong used = total > available ? total - available : 0;
+        var info = new PerformanceInformation
+        {
+            Size = (uint)Marshal.SizeOf<PerformanceInformation>()
+        };
+        ulong cached = 0;
+        if (_pdhReady && PdhCollectQueryData(_query) == 0)
+        {
+            foreach (var counter in _counters)
+            {
+                if (PdhGetFormattedCounterValue(counter, 0x00000400, out _, out var value) == 0 &&
+                    (value.CStatus == 0 || value.CStatus == 1) &&
+                    value.LongValue > 0)
+                {
+                    cached += (ulong)value.LongValue;
+                }
+            }
+        }
+        ulong committed = 0;
+        ulong commitLimit = 0;
+        ulong pagedPool = 0;
+        ulong nonPagedPool = 0;
+        if (GetPerformanceInfo(out info, info.Size))
+        {
+            committed = info.CommitTotal.ToUInt64() * info.PageSize.ToUInt64();
+            commitLimit = info.CommitLimit.ToUInt64() * info.PageSize.ToUInt64();
+            pagedPool = info.KernelPaged.ToUInt64() * info.PageSize.ToUInt64();
+            nonPagedPool = info.KernelNonpaged.ToUInt64() * info.PageSize.ToUInt64();
+        }
+        _cache.Update(new MemoryMetric
+        {
+            TotalMemoryBytes = total,
+            UsedMemoryBytes = used,
+            AvailableMemoryBytes = available,
+            UsagePercentage = total > 0 ? (double)used / total * 100 : 0,
+            CommittedMemoryBytes = committed,
+            CommitLimitBytes = commitLimit,
+            CachedMemoryBytes = cached,
+            PagedPoolBytes = pagedPool,
+            NonPagedPoolBytes = nonPagedPool,
+            CompressedMemoryBytes = GetCompressedMemoryBytes()
+        });
+    }
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GlobalMemoryStatusEx(ref MemoryStatusEx buffer);
+    [DllImport("psapi.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetPerformanceInfo(out PerformanceInformation info, uint size);
+    [DllImport("pdh.dll", EntryPoint = "PdhOpenQueryW", CharSet = CharSet.Unicode)]
+    private static extern uint PdhOpenQueryW(IntPtr dataSource, UIntPtr userData, out IntPtr query);
+    [DllImport("pdh.dll", EntryPoint = "PdhAddEnglishCounterW", CharSet = CharSet.Unicode)]
+    private static extern uint PdhAddEnglishCounterW(IntPtr query, string path, UIntPtr userData, out IntPtr counter);
+    [DllImport("pdh.dll")]
+    private static extern uint PdhCollectQueryData(IntPtr query);
+    [DllImport("pdh.dll")]
+    private static extern uint PdhGetFormattedCounterValue(IntPtr counter, uint format, out uint type, out PdhFormattedCounterValue value);
+    [DllImport("pdh.dll")]
+    private static extern uint PdhCloseQuery(IntPtr query);
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MemoryStatusEx
+    {
+        public uint Length;
+        public uint MemoryLoad;
+        public ulong TotalPhys;
+        public ulong AvailPhys;
+        public ulong TotalPageFile;
+        public ulong AvailPageFile;
+        public ulong TotalVirtual;
+        public ulong AvailVirtual;
+        public ulong AvailExtendedVirtual;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PerformanceInformation
+    {
+        public uint Size;
+        public UIntPtr CommitTotal;
+        public UIntPtr CommitLimit;
+        public UIntPtr CommitPeak;
+        public UIntPtr PhysicalTotal;
+        public UIntPtr PhysicalAvailable;
+        public UIntPtr SystemCache;
+        public UIntPtr KernelTotal;
+        public UIntPtr KernelPaged;
+        public UIntPtr KernelNonpaged;
+        public UIntPtr PageSize;
+        public uint HandleCount;
+        public uint ProcessCount;
+        public uint ThreadCount;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct PdhFormattedCounterValue
+    {
+        public uint CStatus;
+        public long LongValue;
+    }
+    private static ulong GetCompressedMemoryBytes()
+    {
+        ulong total = 0;
+        foreach (var process in Process.GetProcessesByName("Memory Compression"))
+        {
+            using (process)
+            {
+                try
+                {
+                    total += (ulong)Math.Max(0, process.WorkingSet64);
+                }
+                catch
+                {
+                }
+            }
+        }
+        return total;
+    }
+}
+ 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\MemoryPerformanceService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Memory;
+
+public sealed class MemoryPerformanceService : IMemoryPerformanceService
+{
+    private const double BytesPerGb = 1024d * 1024d * 1024d;
+    private readonly MemoryMetricCache _cache;
+    private readonly MemoryHardwareInfoService _hardware;
+    public MemoryPerformanceService(MemoryMetricCache cache, MemoryHardwareInfoService hardware)
+    {
+        _cache = cache;
+        _hardware = hardware;
+    }
+    public MemoryPerformanceDto GetMemoryPerformance()
+    {
+        var metric = _cache.GetCurrent();
+        var hardware = _hardware.GetHardwareInfo();
+        ulong reserved = hardware.InstalledMemoryBytes > metric.TotalMemoryBytes
+            ? hardware.InstalledMemoryBytes - metric.TotalMemoryBytes
+            : 0;
+        return new MemoryPerformanceDto
+        {
+            TotalMemoryGB = metric.TotalMemoryBytes / BytesPerGb,
+            UsedMemoryGB = metric.UsedMemoryBytes / BytesPerGb,
+            AvailableMemoryGB = metric.AvailableMemoryBytes / BytesPerGb,
+            UsagePercentage = metric.UsagePercentage,
+            CommittedGB = metric.CommittedMemoryBytes / BytesPerGb,
+            CommitLimitGB = metric.CommitLimitBytes / BytesPerGb,
+            CachedGB = metric.CachedMemoryBytes / BytesPerGb,
+            PagedPoolGB = metric.PagedPoolBytes / BytesPerGb,
+            NonPagedPoolGB = metric.NonPagedPoolBytes / BytesPerGb,
+            HardwareReservedGB = reserved / BytesPerGb,
+            SpeedMHz = hardware.SpeedMHz,
+            ConfiguredSpeedMHz = hardware.ConfiguredSpeedMHz,
+            SlotsUsed = hardware.SlotsUsed,
+            TotalSlots = hardware.TotalSlots,
+            CompressedMemoryGB = metric.CompressedMemoryBytes / BytesPerGb,
+            FormFactor = hardware.FormFactor,
+            History = _cache.GetHistory().Select(x => new MemoryHistoryDto
+            {
+                Timestamp = x.Timestamp,
+                UsagePercentage = x.UsagePercentage,
+                UsedMemoryGB = x.UsedMemoryBytes / BytesPerGb
+            }).ToList()
+        };
+    }
+} 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\NetworkPerformanceService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Netwrok;
+
+public sealed class NetworkPerformanceService : INetworkPerformanceService
+{
+    private readonly WifiMonitor _wifiMonitor;
+    public NetworkPerformanceService(WifiMonitor wifiMonitor)
+    {
+        _wifiMonitor = wifiMonitor;
+    }
+    public WifiPerformanceDto GetWifiPerformance()
+    {
+        var snapshot = _wifiMonitor.GetCurrent();
+        return new WifiPerformanceDto
+        {
+            AdapterName = snapshot.AdapterName,
+            AdapterModel = snapshot.AdapterModel,
+            SSID = snapshot.SSID,
+            ConnectionType = snapshot.ConnectionType,
+            IPv4 = snapshot.IPv4,
+            IPv6 = snapshot.IPv6,
+            SignalStrength = snapshot.SignalStrength,
+            SendKbps = snapshot.SendKbps,
+            ReceiveKbps = snapshot.ReceiveKbps,
+            History = snapshot.History.Select(x => new WifiThroughputSampleDto
+            {
+                Timestamp = x.Timestamp,
+                SendKbps = x.SendKbps,
+                ReceiveKbps = x.ReceiveKbps
+            }).ToList()
+        };
+    }
+} 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\WifiMonitor.cs ===== 
+﻿using System.Collections.Concurrent;
+using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
+using System.Text;
+using Microsoft.Extensions.Hosting;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Netwrok;
+
+public sealed class WifiMonitor : BackgroundService
+{
+    private readonly object _lock = new();
+    private readonly Queue<WifiThroughputSample> _history = new();
+    private WifiPerformanceSnapshot _current = new();
+    private long? _previousBytesSent;
+    private long? _previousBytesReceived;
+    private DateTime _previousSampleTime;
+    private string? _previousAdapterId;
+    public WifiPerformanceSnapshot GetCurrent()
+    {
+        lock (_lock)
+        {
+            return new WifiPerformanceSnapshot
+            {
+                AdapterName = _current.AdapterName,
+                AdapterModel = _current.AdapterModel,
+                SSID = _current.SSID,
+                ConnectionType = _current.ConnectionType,
+                IPv4 = _current.IPv4,
+                IPv6 = _current.IPv6,
+                SignalStrength = _current.SignalStrength,
+                SendKbps = _current.SendKbps,
+                ReceiveKbps = _current.ReceiveKbps,
+                History = _history.ToList()
+            };
+        }
+    }
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            Collect();
+            try
+            {
+                if (!await timer.WaitForNextTickAsync(stoppingToken))
+                    break;
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+        }
+    }
+    private void Collect()
+    {
+        try
+        {
+      var adapters = NetworkInterface.GetAllNetworkInterfaces()
+                .Where(x => x.NetworkInterfaceType == NetworkInterfaceType.Wireless80211)
+                .ToList();
+         var adapter = adapters.FirstOrDefault(x => x.OperationalStatus == OperationalStatus.Up);
+          if (adapter == null)
+            {
+                lock (_lock)
+                {
+                    _previousBytesSent = null;
+                    _previousBytesReceived = null;
+                    _previousAdapterId = null;
+                    _current = new WifiPerformanceSnapshot
+                    {
+                        AdapterName = adapters.FirstOrDefault()?.Name ?? "Unavailable",
+                        AdapterModel = adapters.FirstOrDefault()?.Description ?? "Unavailable"
+                    };
+                    AddHistory(0, 0);
+                }
+                return;
+            }
+            var statistics = adapter.GetIPStatistics();
+            long bytesSent = statistics.BytesSent;
+            long bytesReceived = statistics.BytesReceived;
+            DateTime now = DateTime.UtcNow;
+            double sendKbps = 0;
+            double receiveKbps = 0;
+            lock (_lock)
+            {
+                if (_previousAdapterId == adapter.Id && _previousBytesSent.HasValue && _previousBytesReceived.HasValue)
+                {
+                    double elapsed = (now - _previousSampleTime).TotalSeconds;
+                    if (elapsed > 0 && bytesSent >= _previousBytesSent.Value && bytesReceived >= _previousBytesReceived.Value)
+                    {
+                        sendKbps = (bytesSent - _previousBytesSent.Value) * 8d / elapsed / 1000d;
+                        receiveKbps = (bytesReceived - _previousBytesReceived.Value) * 8d / elapsed / 1000d;
+                    }
+                }
+                _previousBytesSent = bytesSent;
+                _previousBytesReceived = bytesReceived;
+                _previousSampleTime = now;
+                _previousAdapterId = adapter.Id;
+                WifiConnectionInfo? connection = GetConnectionInfo(adapter.Id);
+                var addresses = adapter.GetIPProperties().UnicastAddresses;
+                _current = new WifiPerformanceSnapshot
+                {
+                    AdapterName = adapter.Name,
+                    AdapterModel = adapter.Description,
+                    SSID = connection?.SSID,
+                    ConnectionType = connection?.ConnectionType,
+                    IPv4 = addresses.FirstOrDefault(x => x.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)?.Address.ToString(),
+                    IPv6 = addresses.FirstOrDefault(x => x.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6)?.Address.ToString(),
+                    SignalStrength = connection?.SignalStrength,
+                    SendKbps = Math.Round(sendKbps, 2),
+                    ReceiveKbps = Math.Round(receiveKbps, 2)
+                };
+                AddHistory(sendKbps, receiveKbps);
+            }
+        }
+        catch
+        {
+            lock (_lock)
+            {
+                AddHistory(0, 0);
+            }
+        }
+    }
+    private void AddHistory(double sendKbps, double receiveKbps)
+    {
+        _history.Enqueue(new WifiThroughputSample
+        {
+            Timestamp = DateTime.UtcNow,
+            SendKbps = Math.Round(sendKbps, 2),
+            ReceiveKbps = Math.Round(receiveKbps, 2)
+        });
+        while (_history.Count > 60)
+            _history.Dequeue();
+    }
+    private static WifiConnectionInfo? GetConnectionInfo(string adapterId)
+    {
+        IntPtr clientHandle = IntPtr.Zero;
+        IntPtr interfaceList = IntPtr.Zero;
+        IntPtr connectionData = IntPtr.Zero;
+        try
+        {
+            if (!Guid.TryParse(adapterId, out Guid adapterGuid))
+                return null;
+            uint result = WlanOpenHandle(2, IntPtr.Zero, out _, out clientHandle);
+            if (result != 0)
+                return null;
+            result = WlanEnumInterfaces(clientHandle, IntPtr.Zero, out interfaceList);
+            if (result != 0)
+                return null;
+            var header = Marshal.PtrToStructure<WlanInterfaceInfoListHeader>(interfaceList);
+            int itemSize = Marshal.SizeOf<WlanInterfaceInfo>();
+            for (int i = 0; i < header.NumberOfItems; i++)
+            {
+                IntPtr itemPointer = IntPtr.Add(interfaceList, Marshal.SizeOf<WlanInterfaceInfoListHeader>() + i * itemSize);
+                var item = Marshal.PtrToStructure<WlanInterfaceInfo>(itemPointer);
+                if (item.InterfaceGuid != adapterGuid)
+                    continue;
+                result = WlanQueryInterface(clientHandle, ref adapterGuid, WlanInterfaceOpcode.CurrentConnection, IntPtr.Zero, out _, out connectionData, out _);
+                if (result != 0 || connectionData == IntPtr.Zero)
+                    return null;
+                var connection = Marshal.PtrToStructure<WlanConnectionAttributes>(connectionData);
+                int ssidLength = (int)Math.Min(connection.Association.Ssid.Length, 32);
+                string ssid = ssidLength > 0
+                    ? Encoding.UTF8.GetString(connection.Association.Ssid.Bytes, 0, ssidLength)
+                    : string.Empty;
+                return new WifiConnectionInfo
+                {
+                    SSID = string.IsNullOrWhiteSpace(ssid) ? null : ssid,
+                    ConnectionType = GetConnectionType(connection.Association.PhyType),
+                    SignalStrength = (int)Math.Min(connection.Association.SignalQuality, 100)
+                };
+            }
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            if (connectionData != IntPtr.Zero)
+                WlanFreeMemory(connectionData);
+            if (interfaceList != IntPtr.Zero)
+                WlanFreeMemory(interfaceList);
+            if (clientHandle != IntPtr.Zero)
+                WlanCloseHandle(clientHandle, IntPtr.Zero);
+        }
+        return null;
+    }
+    private static string? GetConnectionType(uint phyType)
+    {
+        return phyType switch
+        {
+            1 => "802.11 FHSS",
+            2 => "802.11b",
+            3 => "802.11 IR",
+            4 => "802.11a",
+            5 => "802.11b",
+            6 => "802.11g",
+            7 => "802.11n",
+            8 => "802.11ac",
+            9 => "802.11ad",
+            10 => "802.11ax",
+            11 => "802.11be",
+            _ => $"Unknown PHY ({phyType})"
+        };
+    }
+    private enum WlanInterfaceOpcode
+    {
+        CurrentConnection = 7
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WlanInterfaceInfoListHeader
+    {
+        public int NumberOfItems;
+        public int Index;
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct WlanInterfaceInfo
+    {
+        public Guid InterfaceGuid;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+        public string Description;
+        public int State;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Dot11Ssid
+    {
+        public uint Length;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 32)]
+        public byte[] Bytes;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Dot11MacAddress
+    {
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 6)]
+        public byte[] Address;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WlanAssociationAttributes
+    {
+        public Dot11Ssid Ssid;
+        public int BssType;
+        public Dot11MacAddress Bssid;
+        public uint PhyType;
+        public uint PhyIndex;
+        public uint SignalQuality;
+        public uint ReceiveRate;
+        public uint TransmitRate;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WlanSecurityAttributes
+    {
+        [MarshalAs(UnmanagedType.Bool)]
+        public bool SecurityEnabled;
+        [MarshalAs(UnmanagedType.Bool)]
+        public bool OneXEnabled;
+        public int AuthenticationAlgorithm;
+        public int CipherAlgorithm;
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct WlanConnectionAttributes
+    {
+        public int State;
+        public int ConnectionMode;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+        public string ProfileName;
+        public WlanAssociationAttributes Association;
+        public WlanSecurityAttributes Security;
+    }
+    private sealed class WifiConnectionInfo
+    {
+        public string? SSID { get; set; }
+        public string? ConnectionType { get; set; }
+        public int? SignalStrength { get; set; }
+    }
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanOpenHandle(uint clientVersion, IntPtr reserved, out uint negotiatedVersion, out IntPtr clientHandle);
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanCloseHandle(IntPtr clientHandle, IntPtr reserved);
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanEnumInterfaces(IntPtr clientHandle, IntPtr reserved, out IntPtr interfaceList);
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanQueryInterface(IntPtr clientHandle, ref Guid interfaceGuid, WlanInterfaceOpcode opcode, IntPtr reserved, out uint dataSize, out IntPtr data, out int valueType);
+    [DllImport("wlanapi.dll")]
+    private static extern void WlanFreeMemory(IntPtr memory);
+}
+public sealed class WifiPerformanceSnapshot
+{
+    public string AdapterName { get; set; } = "Unavailable";
+    public string AdapterModel { get; set; } = "Unavailable";
+    public string? SSID { get; set; }
+    public string? ConnectionType { get; set; }
+    public string? IPv4 { get; set; }
+    public string? IPv6 { get; set; }
+    public int? SignalStrength { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+    public List<WifiThroughputSample> History { get; set; } = new();
+}
+public sealed class WifiThroughputSample
+{
+    public DateTime Timestamp { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+} 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\GpuPerformanceService.cs ===== 
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Gpu;
+
+public sealed class GpuPerformanceService : IGpuPerformanceService
+{
+    private readonly GpuHistoryCache _cache;
+    private readonly GpuHardwareInfoService _hardware;
+    public GpuPerformanceService(GpuHistoryCache cache, GpuHardwareInfoService hardware)
+    {
+        _cache = cache;
+        _hardware = hardware;
+    }
+    public Task<GpuPerformanceDto> GetGpuPerformanceAsync()
+    {
+        var current = _cache.GetCurrent();
+        var hardware = _hardware.GetGpuHardwareInfo();
+        var history = _cache.GetHistory();
+        var dto = new GpuPerformanceDto
+        {
+            Name = hardware.Name,
+            DriverVersion = hardware.DriverVersion,
+            DriverDate = hardware.DriverDate,
+            DirectXVersion = hardware.DirectXVersion,       // <-- ADDED
+            FeatureLevel = hardware.FeatureLevel,           // <-- ADDED
+            PhysicalLocation = hardware.PhysicalLocation,
+            Usage3D = current.Usage3D,
+            UsageCopy = current.UsageCopy,
+            UsageVideoDecode = current.UsageVideoDecode,
+            UsageVideoProcessing = current.UsageVideoProcessing,
+            DedicatedMemoryUsed = current.DedicatedMemoryUsed,
+            SharedMemoryUsed = current.SharedMemoryUsed,
+            DedicatedMemoryTotal = hardware.DedicatedMemoryTotal, // <-- ADDED
+            SharedMemoryTotal = hardware.SharedMemoryTotal,       // <-- ADDED
+            History = history.Select(x => new GpuHistoryDto
+            {
+                Timestamp = x.Timestamp,
+                Usage3D = x.Usage3D,
+                UsageCopy = x.UsageCopy,
+                UsageVideoDecode = x.UsageVideoDecode,
+                UsageVideoProcessing = x.UsageVideoProcessing
+            }).ToList()
+        };
+        return Task.FromResult(dto);
+    }
+} 
+===== WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\GpuHistoryCache.cs ===== 
+﻿using System.Collections.Concurrent;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Gpu;
+
+public sealed class GpuHistoryCache
+{
+    private readonly ConcurrentQueue<GpuHistorySample> _history = new();
+    private readonly object _lock = new();
+    private GpuMetric _current = new();
+    public void Update(GpuMetric metric)
+    {
+        lock (_lock)
+        {
+            _current = metric;
+            _history.Enqueue(new GpuHistorySample
+            {
+                Timestamp = DateTime.Now,
+                Usage3D = metric.Usage3D,
+                UsageCopy = metric.UsageCopy,
+                UsageVideoDecode = metric.UsageVideoDecode,
+                UsageVideoProcessing = metric.UsageVideoProcessing
+            });
+            while (_history.Count > 300)
+                _history.TryDequeue(out _);
+        }
+    }
+    public GpuMetric GetCurrent()
+    {
+        lock (_lock)
+            return _current;
+    }
+    public List<GpuHistorySample> GetHistory()
+    {
+        return _history.ToList();
+    }
+}
+public sealed class GpuMetric
+{
+    public double? Usage3D { get; set; }
+    public double? UsageCopy { get; set; }
+    public double? UsageVideoDecode { get; set; }
+    public double? UsageVideoProcessing { get; set; }
+    public long DedicatedMemoryUsed { get; set; }
+    public long SharedMemoryUsed { get; set; }
+}
+public sealed class GpuHistorySample
+{
+    public DateTime Timestamp { get; set; }
+    public double? Usage3D { get; set; }
+    public double? UsageCopy { get; set; }
+    public double? UsageVideoDecode { get; set; }
+    public double? UsageVideoProcessing { get; set; }
+}

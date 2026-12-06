@@ -1,0 +1,1380 @@
+﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
+
+public interface IGpuPerformanceService
+{
+    Task<GpuPerformanceDto> GetGpuPerformanceAsync();
+}﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+
+namespace WindowsSystemManager.Application.Interfaces.Perfomance;
+
+
+public interface INetworkPerformanceService
+{
+    WifiPerformanceDto GetWifiPerformance();
+}﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
+
+public sealed class GpuPerformanceDto
+{
+    public string Name { get; set; } = "Unknown";
+    public string DriverVersion { get; set; } = "Unknown";
+    public string DriverDate { get; set; } = "Unknown";
+    public string DirectXVersion { get; set; } = "Unavailable";
+    public string FeatureLevel { get; set; } = "Unavailable";
+    public string PhysicalLocation { get; set; } = "Unavailable";
+    public double? Usage3D { get; set; }
+    public double? UsageCopy { get; set; }
+    public double? UsageVideoDecode { get; set; }
+    public double? UsageVideoProcessing { get; set; }
+    public long DedicatedMemoryUsed { get; set; }
+    public long SharedMemoryUsed { get; set; }
+    public long? DedicatedMemoryTotal { get; set; }
+    public long? SharedMemoryTotal { get; set; }
+    public long TotalMemoryUsed => DedicatedMemoryUsed + SharedMemoryUsed;
+    public long? TotalMemory => DedicatedMemoryTotal.HasValue && SharedMemoryTotal.HasValue ? DedicatedMemoryTotal.Value + SharedMemoryTotal.Value : null;
+    public List<GpuHistoryDto> History { get; set; } = new();
+}
+public sealed class GpuHistoryDto
+{
+    public DateTime Timestamp { get; set; }
+    public double? Usage3D { get; set; }
+    public double? UsageCopy { get; set; }
+    public double? UsageVideoDecode { get; set; }
+    public double? UsageVideoProcessing { get; set; }
+}﻿namespace WindowsSystemManager.Application.DTOs.Peromomance;
+
+public sealed class WifiPerformanceDto
+{
+    public string AdapterName { get; set; } = "Unavailable";
+    public string AdapterModel { get; set; } = "Unavailable";
+    public string? SSID { get; set; }
+    public string? ConnectionType { get; set; }
+    public string? IPv4 { get; set; }
+    public string? IPv6 { get; set; }
+    public int? SignalStrength { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+    public List<WifiThroughputSampleDto> History { get; set; } = new();
+}
+public sealed class WifiThroughputSampleDto
+{
+    public DateTime Timestamp { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+}﻿using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class GpuPerformanceController : ControllerBase
+{
+    private readonly IGpuPerformanceService _gpuPerformanceService;
+
+    public GpuPerformanceController(IGpuPerformanceService gpuPerformanceService)
+    {
+        _gpuPerformanceService = gpuPerformanceService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetGpuPerformance()
+    {
+        var result = await _gpuPerformanceService.GetGpuPerformanceAsync();
+        return Ok(result);
+    }
+}﻿using Microsoft.AspNetCore.Mvc;
+using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.API.Controllers.Window.Performance;
+
+[ApiController]
+[Route("api/[controller]")]
+public sealed class NetworkPerformanceController : ControllerBase
+{
+    private readonly INetworkPerformanceService _networkPerformanceService;
+    public NetworkPerformanceController(INetworkPerformanceService networkPerformanceService)
+    {
+        _networkPerformanceService = networkPerformanceService;
+    }
+    [HttpGet("wifi")]
+    public ActionResult<WifiPerformanceDto> GetWifiPerformance()
+    {
+        return Ok(_networkPerformanceService.GetWifiPerformance());
+    }
+}﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Gpu;
+
+public sealed class GpuPerformanceService : IGpuPerformanceService
+{
+    private readonly GpuHistoryCache _cache;
+    private readonly GpuHardwareInfoService _hardware;
+    public GpuPerformanceService(GpuHistoryCache cache, GpuHardwareInfoService hardware)
+    {
+        _cache = cache;
+        _hardware = hardware;
+    }
+    public Task<GpuPerformanceDto> GetGpuPerformanceAsync()
+    {
+        var current = _cache.GetCurrent();
+        var hardware = _hardware.GetGpuHardwareInfo();
+        var history = _cache.GetHistory();
+        var dto = new GpuPerformanceDto
+        {
+            Name = hardware.Name,
+            DriverVersion = hardware.DriverVersion,
+            DriverDate = hardware.DriverDate,
+            DirectXVersion = hardware.DirectXVersion,       // <-- ADDED
+            FeatureLevel = hardware.FeatureLevel,           // <-- ADDED
+            PhysicalLocation = hardware.PhysicalLocation,
+            Usage3D = current.Usage3D,
+            UsageCopy = current.UsageCopy,
+            UsageVideoDecode = current.UsageVideoDecode,
+            UsageVideoProcessing = current.UsageVideoProcessing,
+            DedicatedMemoryUsed = current.DedicatedMemoryUsed,
+            SharedMemoryUsed = current.SharedMemoryUsed,
+            DedicatedMemoryTotal = hardware.DedicatedMemoryTotal, // <-- ADDED
+            SharedMemoryTotal = hardware.SharedMemoryTotal,       // <-- ADDED
+            History = history.Select(x => new GpuHistoryDto
+            {
+                Timestamp = x.Timestamp,
+                Usage3D = x.Usage3D,
+                UsageCopy = x.UsageCopy,
+                UsageVideoDecode = x.UsageVideoDecode,
+                UsageVideoProcessing = x.UsageVideoProcessing
+            }).ToList()
+        };
+        return Task.FromResult(dto);
+    }
+}﻿using System.Collections.Concurrent;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Gpu;
+
+public sealed class GpuHistoryCache
+{
+    private readonly ConcurrentQueue<GpuHistorySample> _history = new();
+    private readonly object _lock = new();
+    private GpuMetric _current = new();
+    public void Update(GpuMetric metric)
+    {
+        lock (_lock)
+        {
+            _current = metric;
+            _history.Enqueue(new GpuHistorySample
+            {
+                Timestamp = DateTime.Now,
+                Usage3D = metric.Usage3D,
+                UsageCopy = metric.UsageCopy,
+                UsageVideoDecode = metric.UsageVideoDecode,
+                UsageVideoProcessing = metric.UsageVideoProcessing
+            });
+            while (_history.Count > 300)
+                _history.TryDequeue(out _);
+        }
+    }
+    public GpuMetric GetCurrent()
+    {
+        lock (_lock)
+            return _current;
+    }
+    public List<GpuHistorySample> GetHistory()
+    {
+        return _history.ToList();
+    }
+}
+public sealed class GpuMetric
+{
+    public double? Usage3D { get; set; }
+    public double? UsageCopy { get; set; }
+    public double? UsageVideoDecode { get; set; }
+    public double? UsageVideoProcessing { get; set; }
+    public long DedicatedMemoryUsed { get; set; }
+    public long SharedMemoryUsed { get; set; }
+}
+public sealed class GpuHistorySample
+{
+    public DateTime Timestamp { get; set; }
+    public double? Usage3D { get; set; }
+    public double? UsageCopy { get; set; }
+    public double? UsageVideoDecode { get; set; }
+    public double? UsageVideoProcessing { get; set; }
+}﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+using WindowsSystemManager.Application.Interfaces.Perfomance;
+
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Netwrok;
+
+public sealed class NetworkPerformanceService : INetworkPerformanceService
+{
+    private readonly WifiMonitor _wifiMonitor;
+    public NetworkPerformanceService(WifiMonitor wifiMonitor)
+    {
+        _wifiMonitor = wifiMonitor;
+    }
+    public WifiPerformanceDto GetWifiPerformance()
+    {
+        var snapshot = _wifiMonitor.GetCurrent();
+        return new WifiPerformanceDto
+        {
+            AdapterName = snapshot.AdapterName,
+            AdapterModel = snapshot.AdapterModel,
+            SSID = snapshot.SSID,
+            ConnectionType = snapshot.ConnectionType,
+            IPv4 = snapshot.IPv4,
+            IPv6 = snapshot.IPv6,
+            SignalStrength = snapshot.SignalStrength,
+            SendKbps = snapshot.SendKbps,
+            ReceiveKbps = snapshot.ReceiveKbps,
+            History = snapshot.History.Select(x => new WifiThroughputSampleDto
+            {
+                Timestamp = x.Timestamp,
+                SendKbps = x.SendKbps,
+                ReceiveKbps = x.ReceiveKbps
+            }).ToList()
+        };
+    }
+}﻿using System.Collections.Concurrent;
+using System.Net.NetworkInformation;
+using System.Runtime.InteropServices;
+using System.Text;
+using Microsoft.Extensions.Hosting;
+namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Netwrok;
+
+public sealed class WifiMonitor : BackgroundService
+{
+    private readonly object _lock = new();
+    private readonly Queue<WifiThroughputSample> _history = new();
+    private WifiPerformanceSnapshot _current = new();
+    private long? _previousBytesSent;
+    private long? _previousBytesReceived;
+    private DateTime _previousSampleTime;
+    private string? _previousAdapterId;
+    public WifiPerformanceSnapshot GetCurrent()
+    {
+        lock (_lock)
+        {
+            return new WifiPerformanceSnapshot
+            {
+                AdapterName = _current.AdapterName,
+                AdapterModel = _current.AdapterModel,
+                SSID = _current.SSID,
+                ConnectionType = _current.ConnectionType,
+                IPv4 = _current.IPv4,
+                IPv6 = _current.IPv6,
+                SignalStrength = _current.SignalStrength,
+                SendKbps = _current.SendKbps,
+                ReceiveKbps = _current.ReceiveKbps,
+                History = _history.ToList()
+            };
+        }
+    }
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            Collect();
+            try
+            {
+                if (!await timer.WaitForNextTickAsync(stoppingToken))
+                    break;
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+        }
+    }
+    private void Collect()
+    {
+        try
+        {
+      var adapters = NetworkInterface.GetAllNetworkInterfaces()
+                .Where(x => x.NetworkInterfaceType == NetworkInterfaceType.Wireless80211)
+                .ToList();
+         var adapter = adapters.FirstOrDefault(x => x.OperationalStatus == OperationalStatus.Up);
+          if (adapter == null)
+            {
+                lock (_lock)
+                {
+                    _previousBytesSent = null;
+                    _previousBytesReceived = null;
+                    _previousAdapterId = null;
+                    _current = new WifiPerformanceSnapshot
+                    {
+                        AdapterName = adapters.FirstOrDefault()?.Name ?? "Unavailable",
+                        AdapterModel = adapters.FirstOrDefault()?.Description ?? "Unavailable"
+                    };
+                    AddHistory(0, 0);
+                }
+                return;
+            }
+            var statistics = adapter.GetIPStatistics();
+            long bytesSent = statistics.BytesSent;
+            long bytesReceived = statistics.BytesReceived;
+            DateTime now = DateTime.UtcNow;
+            double sendKbps = 0;
+            double receiveKbps = 0;
+            lock (_lock)
+            {
+                if (_previousAdapterId == adapter.Id && _previousBytesSent.HasValue && _previousBytesReceived.HasValue)
+                {
+                    double elapsed = (now - _previousSampleTime).TotalSeconds;
+                    if (elapsed > 0 && bytesSent >= _previousBytesSent.Value && bytesReceived >= _previousBytesReceived.Value)
+                    {
+                        sendKbps = (bytesSent - _previousBytesSent.Value) * 8d / elapsed / 1000d;
+                        receiveKbps = (bytesReceived - _previousBytesReceived.Value) * 8d / elapsed / 1000d;
+                    }
+                }
+                _previousBytesSent = bytesSent;
+                _previousBytesReceived = bytesReceived;
+                _previousSampleTime = now;
+                _previousAdapterId = adapter.Id;
+                WifiConnectionInfo? connection = GetConnectionInfo(adapter.Id);
+                var addresses = adapter.GetIPProperties().UnicastAddresses;
+                _current = new WifiPerformanceSnapshot
+                {
+                    AdapterName = adapter.Name,
+                    AdapterModel = adapter.Description,
+                    SSID = connection?.SSID,
+                    ConnectionType = connection?.ConnectionType,
+                    IPv4 = addresses.FirstOrDefault(x => x.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)?.Address.ToString(),
+                    IPv6 = addresses.FirstOrDefault(x => x.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6)?.Address.ToString(),
+                    SignalStrength = connection?.SignalStrength,
+                    SendKbps = Math.Round(sendKbps, 2),
+                    ReceiveKbps = Math.Round(receiveKbps, 2)
+                };
+                AddHistory(sendKbps, receiveKbps);
+            }
+        }
+        catch
+        {
+            lock (_lock)
+            {
+                AddHistory(0, 0);
+            }
+        }
+    }
+    private void AddHistory(double sendKbps, double receiveKbps)
+    {
+        _history.Enqueue(new WifiThroughputSample
+        {
+            Timestamp = DateTime.UtcNow,
+            SendKbps = Math.Round(sendKbps, 2),
+            ReceiveKbps = Math.Round(receiveKbps, 2)
+        });
+        while (_history.Count > 60)
+            _history.Dequeue();
+    }
+    private static WifiConnectionInfo? GetConnectionInfo(string adapterId)
+    {
+        IntPtr clientHandle = IntPtr.Zero;
+        IntPtr interfaceList = IntPtr.Zero;
+        IntPtr connectionData = IntPtr.Zero;
+        try
+        {
+            if (!Guid.TryParse(adapterId, out Guid adapterGuid))
+                return null;
+            uint result = WlanOpenHandle(2, IntPtr.Zero, out _, out clientHandle);
+            if (result != 0)
+                return null;
+            result = WlanEnumInterfaces(clientHandle, IntPtr.Zero, out interfaceList);
+            if (result != 0)
+                return null;
+            var header = Marshal.PtrToStructure<WlanInterfaceInfoListHeader>(interfaceList);
+            int itemSize = Marshal.SizeOf<WlanInterfaceInfo>();
+            for (int i = 0; i < header.NumberOfItems; i++)
+            {
+                IntPtr itemPointer = IntPtr.Add(interfaceList, Marshal.SizeOf<WlanInterfaceInfoListHeader>() + i * itemSize);
+                var item = Marshal.PtrToStructure<WlanInterfaceInfo>(itemPointer);
+                if (item.InterfaceGuid != adapterGuid)
+                    continue;
+                result = WlanQueryInterface(clientHandle, ref adapterGuid, WlanInterfaceOpcode.CurrentConnection, IntPtr.Zero, out _, out connectionData, out _);
+                if (result != 0 || connectionData == IntPtr.Zero)
+                    return null;
+                var connection = Marshal.PtrToStructure<WlanConnectionAttributes>(connectionData);
+                int ssidLength = (int)Math.Min(connection.Association.Ssid.Length, 32);
+                string ssid = ssidLength > 0
+                    ? Encoding.UTF8.GetString(connection.Association.Ssid.Bytes, 0, ssidLength)
+                    : string.Empty;
+                return new WifiConnectionInfo
+                {
+                    SSID = string.IsNullOrWhiteSpace(ssid) ? null : ssid,
+                    ConnectionType = GetConnectionType(connection.Association.PhyType),
+                    SignalStrength = (int)Math.Min(connection.Association.SignalQuality, 100)
+                };
+            }
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            if (connectionData != IntPtr.Zero)
+                WlanFreeMemory(connectionData);
+            if (interfaceList != IntPtr.Zero)
+                WlanFreeMemory(interfaceList);
+            if (clientHandle != IntPtr.Zero)
+                WlanCloseHandle(clientHandle, IntPtr.Zero);
+        }
+        return null;
+    }
+    private static string? GetConnectionType(uint phyType)
+    {
+        return phyType switch
+        {
+            1 => "802.11 FHSS",
+            2 => "802.11b",
+            3 => "802.11 IR",
+            4 => "802.11a",
+            5 => "802.11b",
+            6 => "802.11g",
+            7 => "802.11n",
+            8 => "802.11ac",
+            9 => "802.11ad",
+            10 => "802.11ax",
+            11 => "802.11be",
+            _ => $"Unknown PHY ({phyType})"
+        };
+    }
+    private enum WlanInterfaceOpcode
+    {
+        CurrentConnection = 7
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WlanInterfaceInfoListHeader
+    {
+        public int NumberOfItems;
+        public int Index;
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct WlanInterfaceInfo
+    {
+        public Guid InterfaceGuid;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+        public string Description;
+        public int State;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Dot11Ssid
+    {
+        public uint Length;
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 32)]
+        public byte[] Bytes;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct Dot11MacAddress
+    {
+        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 6)]
+        public byte[] Address;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WlanAssociationAttributes
+    {
+        public Dot11Ssid Ssid;
+        public int BssType;
+        public Dot11MacAddress Bssid;
+        public uint PhyType;
+        public uint PhyIndex;
+        public uint SignalQuality;
+        public uint ReceiveRate;
+        public uint TransmitRate;
+    }
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WlanSecurityAttributes
+    {
+        [MarshalAs(UnmanagedType.Bool)]
+        public bool SecurityEnabled;
+        [MarshalAs(UnmanagedType.Bool)]
+        public bool OneXEnabled;
+        public int AuthenticationAlgorithm;
+        public int CipherAlgorithm;
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct WlanConnectionAttributes
+    {
+        public int State;
+        public int ConnectionMode;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 256)]
+        public string ProfileName;
+        public WlanAssociationAttributes Association;
+        public WlanSecurityAttributes Security;
+    }
+    private sealed class WifiConnectionInfo
+    {
+        public string? SSID { get; set; }
+        public string? ConnectionType { get; set; }
+        public int? SignalStrength { get; set; }
+    }
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanOpenHandle(uint clientVersion, IntPtr reserved, out uint negotiatedVersion, out IntPtr clientHandle);
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanCloseHandle(IntPtr clientHandle, IntPtr reserved);
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanEnumInterfaces(IntPtr clientHandle, IntPtr reserved, out IntPtr interfaceList);
+    [DllImport("wlanapi.dll")]
+    private static extern uint WlanQueryInterface(IntPtr clientHandle, ref Guid interfaceGuid, WlanInterfaceOpcode opcode, IntPtr reserved, out uint dataSize, out IntPtr data, out int valueType);
+    [DllImport("wlanapi.dll")]
+    private static extern void WlanFreeMemory(IntPtr memory);
+}
+public sealed class WifiPerformanceSnapshot
+{
+    public string AdapterName { get; set; } = "Unavailable";
+    public string AdapterModel { get; set; } = "Unavailable";
+    public string? SSID { get; set; }
+    public string? ConnectionType { get; set; }
+    public string? IPv4 { get; set; }
+    public string? IPv6 { get; set; }
+    public int? SignalStrength { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+    public List<WifiThroughputSample> History { get; set; } = new();
+}
+public sealed class WifiThroughputSample
+{
+    public DateTime Timestamp { get; set; }
+    public double SendKbps { get; set; }
+    public double ReceiveKbps { get; set; }
+} 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\amd64\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\amd64\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\amd64\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\amd64\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\amd64\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\arm64\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\arm64\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\arm64\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\arm64\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\arm64\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\x86\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\x86\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\x86\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\x86\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\bin\Debug\net10.0\x86\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\ref\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\ref\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\ref\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\ref\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\ref\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\refint\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\refint\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\refint\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\refint\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\obj\Debug\net10.0\refint\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\AppHistory\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\AppHistory\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\AppHistory\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\AppHistory\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\AppHistory\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Details\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Details\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Details\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Details\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Details\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Cpu\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Cpu\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Cpu\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Cpu\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Cpu\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Disk\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Disk\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Disk\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Disk\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Disk\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Memory\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Memory\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Memory\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Memory\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Perfomance\Memory\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Gpu\LinuxGpuMonitor.cs ===== 
+﻿using System.Diagnostics;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+
+namespace WindowsSystemManager.Infrastructure.Services.Linux.Gpu;
+
+public sealed class LinuxGpuMonitor : BackgroundService
+{
+    private static readonly TimeSpan Interval = TimeSpan.FromSeconds(2);
+    private const long TrendWindowNs = 120_000_000_000; 
+
+    private readonly DrmFdinfoReader _drm;
+    private readonly SysfsGpuReader _sysfs;
+    private readonly NvmlClient _nvml;
+    private readonly LinuxGpuUsageCache _cache;
+    private readonly ILogger<LinuxGpuMonitor> _logger;
+
+    private readonly Dictionary<string, Queue<(long Ns, double Watts)>> _powerHistory = new();
+    private bool _usageSourceSeen;
+
+    public LinuxGpuMonitor(
+        DrmFdinfoReader drm, SysfsGpuReader sysfs, NvmlClient nvml,
+        LinuxGpuUsageCache cache, ILogger<LinuxGpuMonitor> logger)
+    {
+        _drm = drm;
+        _sysfs = sysfs;
+        _nvml = nvml;
+        _cache = cache;
+        _logger = logger;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        await Task.Yield();
+        using var timer = new PeriodicTimer(Interval);
+
+        try
+        {
+            do
+            {
+                try { RefreshOnce((long)(Stopwatch.GetTimestamp() * (1e9 / Stopwatch.Frequency))); }
+                catch (Exception ex) { _logger.LogError(ex, "Linux GPU refresh failed."); }
+            }
+            while (await timer.WaitForNextTickAsync(stoppingToken));
+        }
+        catch (OperationCanceledException) { }
+    }
+
+    public void RefreshOnce(long nowNs)
+    {
+        var scan = _drm.Scan(nowNs);
+        var processes = new Dictionary<int, GpuProcessReading>(scan.Processes);
+        var devices = _sysfs.Read(nowNs);
+
+        var known = new HashSet<int>(scan.Readable);
+        known.ExceptWith(scan.Pending);
+
+        var nvml = _nvml.Read();
+        if (nvml is not null)
+        {
+            devices.RemoveAll(d => d.Vendor == "NVIDIA");
+            devices.AddRange(nvml.Value.Devices);
+
+            foreach (var (pid, reading) in nvml.Value.Processes)
+            {
+                if (!processes.TryGetValue(pid, out var existing) || reading.UsagePercent > existing.UsagePercent)
+                    processes[pid] = reading;
+            }
+        }
+        else
+        {
+            known.ExceptWith(scan.Unsupported);
+        }
+
+        known.UnionWith(processes.Keys);
+        _usageSourceSeen |= scan.StatsSeen || nvml is not null;
+
+        _cache.Set(new GpuSnapshot(
+            _usageSourceSeen, processes, known, devices.Select(d => BuildInfo(d, nowNs)).ToList()));
+    }
+
+    private GpuDeviceInfo BuildInfo(GpuDeviceReading device, long nowNs)
+    {
+        string level = "N/A", trend = "N/A";
+
+        if (device.PowerWatts is double watts)
+        {
+            if (!_powerHistory.TryGetValue(device.Id, out var history))
+                _powerHistory[device.Id] = history = new Queue<(long, double)>();
+
+            history.Enqueue((nowNs, watts));
+            while (history.Count > 0 && history.Peek().Ns < nowNs - TrendWindowNs)
+                history.Dequeue();
+
+            if (device.PowerLimitWatts is double limit)
+            {
+                level = GpuPowerLevels.FromPercentOfLimit(watts / limit * 100);
+                trend = GpuPowerLevels.FromPercentOfLimit(history.Average(h => h.Watts) / limit * 100);
+            }
+        }
+
+        return new GpuDeviceInfo(
+            device.Id, device.Vendor, device.Name,
+            device.BusyPercent, device.PowerWatts, device.PowerLimitWatts, level, trend);
+    }
+} 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Gpu\LinuxGpuUsageCache.cs ===== 
+﻿namespace WindowsSystemManager.Infrastructure.Services.Linux.Gpu;
+
+public sealed class LinuxGpuUsageCache
+{
+    private volatile GpuSnapshot _snapshot = GpuSnapshot.Empty;
+
+    public void Set(GpuSnapshot snapshot) => _snapshot = snapshot;
+
+    public GpuSnapshot Get() => _snapshot;
+
+    public GpuProcessReading? GetProcess(int processId)
+    {
+        var snapshot = _snapshot;
+        if (!snapshot.Available) return null;
+
+        if (snapshot.Processes.TryGetValue(processId, out var reading)) return reading;
+
+        return snapshot.Known.Contains(processId) ? new GpuProcessReading(0, "N/A") : null;
+    }
+} 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Gpu\GpuModels.cs ===== 
+﻿namespace WindowsSystemManager.Infrastructure.Services.Linux.Gpu;
+
+public sealed record GpuProcessReading(double UsagePercent, string Engine);
+
+public sealed record GpuDeviceReading(
+    string Id, string Vendor, string Name,
+    double? BusyPercent, double? PowerWatts, double? PowerLimitWatts);
+
+public sealed record GpuDeviceInfo(
+    string Id, string Vendor, string Name,
+    double? BusyPercent, double? PowerWatts, double? PowerLimitWatts,
+    string PowerUsage, string PowerTrend);
+
+public sealed class GpuSnapshot
+{
+    public static readonly GpuSnapshot Empty =
+        new(false, new Dictionary<int, GpuProcessReading>(), new HashSet<int>(), Array.Empty<GpuDeviceInfo>());
+
+    public GpuSnapshot(
+        bool available,
+        IReadOnlyDictionary<int, GpuProcessReading> processes,
+        IReadOnlySet<int> known,
+        IReadOnlyList<GpuDeviceInfo> devices)
+    {
+        Available = available;
+        Processes = processes;
+        Known = known;
+        Devices = devices;
+    }
+
+    public bool Available { get; }
+    public IReadOnlyDictionary<int, GpuProcessReading> Processes { get; }
+    public IReadOnlySet<int> Known { get; }
+    public IReadOnlyList<GpuDeviceInfo> Devices { get; }
+}
+
+public static class GpuPowerLevels
+{
+    public static string FromPercentOfLimit(double percent) => percent switch
+    {
+        < 5 => "Very low",
+        < 15 => "Low",
+        < 35 => "Moderate",
+        < 65 => "High",
+        _ => "Very high"
+    };
+} 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Gpu\SysfsGpuReader.cs ===== 
+﻿using System.Globalization;
+using System.Text.RegularExpressions;
+
+namespace WindowsSystemManager.Infrastructure.Services.Linux.Gpu;
+
+public sealed class SysfsGpuReader
+{
+    private static readonly Regex CardName = new(@"^card\d+$", RegexOptions.Compiled);
+
+    private readonly string _drmRoot;
+    private readonly Dictionary<string, (double MicroJoules, long Ns)> _energy = new();
+
+    public SysfsGpuReader() : this("/sys/class/drm") { }
+    public SysfsGpuReader(string drmRoot) => _drmRoot = drmRoot;
+
+    public List<GpuDeviceReading> Read(long nowNs)
+    {
+        var devices = new List<GpuDeviceReading>();
+        if (!Directory.Exists(_drmRoot)) return devices;
+
+        foreach (string card in Directory.EnumerateDirectories(_drmRoot).OrderBy(c => c, StringComparer.Ordinal))
+        {
+            string cardName = Path.GetFileName(card);
+            if (!CardName.IsMatch(cardName)) continue;
+
+            string device = Path.Combine(card, "device");
+            if (!Directory.Exists(device)) continue;
+
+            string vendor = ReadText(Path.Combine(device, "vendor"))?.ToLowerInvariant() switch
+            {
+                "0x8086" => "Intel",
+                "0x1002" => "AMD",
+                "0x10de" => "NVIDIA",
+                _ => "Unknown"
+            };
+
+            double? busy = ReadNumber(Path.Combine(device, "gpu_busy_percent"));
+            (double? watts, double? limit) = ReadPower(cardName, device, nowNs);
+
+            devices.Add(new GpuDeviceReading(cardName, vendor, $"{vendor} GPU ({cardName})", busy, watts, limit));
+        }
+
+        return devices;
+    }
+
+    private (double? Watts, double? Limit) ReadPower(string cardName, string device, long nowNs)
+    {
+        string hwmonRoot = Path.Combine(device, "hwmon");
+        if (!Directory.Exists(hwmonRoot)) return (null, null);
+
+        foreach (string hwmon in Directory.EnumerateDirectories(hwmonRoot))
+        {
+            double? microWatts = ReadNumber(Path.Combine(hwmon, "power1_average"))
+                              ?? ReadNumber(Path.Combine(hwmon, "power1_input"));
+            double? watts = microWatts / 1e6;
+
+            if (watts is null && ReadNumber(Path.Combine(hwmon, "energy1_input")) is double energy)
+            {
+                if (_energy.TryGetValue(cardName, out var previous) && nowNs > previous.Ns)
+                {
+                    double joules = (energy - previous.MicroJoules) / 1e6;
+                    if (joules >= 0) watts = joules / ((nowNs - previous.Ns) / 1e9);
+                }
+                _energy[cardName] = (energy, nowNs);
+            }
+
+            double? limit = (ReadNumber(Path.Combine(hwmon, "power1_cap"))
+                          ?? ReadNumber(Path.Combine(hwmon, "power1_max"))) / 1e6;
+            if (limit is <= 0) limit = null;
+
+            if (watts is not null || limit is not null) return (watts, limit);
+        }
+
+        return (null, null);
+    }
+
+    private static string? ReadText(string path)
+    {
+        try { return File.ReadAllText(path).Trim(); }
+        catch (IOException) { return null; }         
+        catch (UnauthorizedAccessException) { return null; }
+    }
+
+    private static double? ReadNumber(string path) =>
+        double.TryParse(ReadText(path), NumberStyles.Float, CultureInfo.InvariantCulture, out double v) ? v : null;
+} 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Gpu\NvmlClient.cs ===== 
+﻿using System.Runtime.InteropServices;
+using System.Text;
+
+namespace WindowsSystemManager.Infrastructure.Services.Linux.Gpu;
+
+
+public sealed class NvmlClient : IDisposable
+{
+    private const int Success = 0, InsufficientSize = 7;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct UtilizationSample
+    {
+        public uint Pid;
+        public ulong TimeStamp;
+        public uint Sm, Mem, Enc, Dec;
+    }
+
+    private static class Native
+    {
+        private const string Lib = "libnvidia-ml.so.1";
+
+        [DllImport(Lib)] public static extern int nvmlInit_v2();
+        [DllImport(Lib)] public static extern int nvmlShutdown();
+        [DllImport(Lib)] public static extern int nvmlDeviceGetCount_v2(out uint count);
+        [DllImport(Lib)] public static extern int nvmlDeviceGetHandleByIndex_v2(uint index, out IntPtr device);
+        [DllImport(Lib)] public static extern int nvmlDeviceGetName(IntPtr device, [Out] byte[] name, uint length);
+        [DllImport(Lib)] public static extern int nvmlDeviceGetPowerUsage(IntPtr device, out uint milliWatts);
+        [DllImport(Lib)] public static extern int nvmlDeviceGetEnforcedPowerLimit(IntPtr device, out uint milliWatts);
+        [DllImport(Lib)] public static extern int nvmlDeviceGetUtilizationRates(IntPtr device, out uint gpu, out uint memory);
+        [DllImport(Lib)]
+        public static extern int nvmlDeviceGetProcessUtilization(
+            IntPtr device, [Out] UtilizationSample[]? samples, ref uint count, ulong lastSeenTimeStamp);
+    }
+
+    private readonly List<IntPtr> _handles = new();
+    private ulong[] _lastSeen = Array.Empty<ulong>();
+
+    public bool IsAvailable { get; }
+
+    public NvmlClient()
+    {
+        try
+        {
+            if (Native.nvmlInit_v2() != Success) return;
+
+            if (Native.nvmlDeviceGetCount_v2(out uint count) == Success)
+            {
+                for (uint i = 0; i < count; i++)
+                {
+                    if (Native.nvmlDeviceGetHandleByIndex_v2(i, out IntPtr handle) == Success)
+                        _handles.Add(handle);
+                }
+            }
+
+            _lastSeen = new ulong[_handles.Count];
+            IsAvailable = _handles.Count > 0;
+        }
+        catch (DllNotFoundException) { }
+        catch (EntryPointNotFoundException) { }
+        catch (BadImageFormatException) { }
+    }
+
+    public (List<GpuDeviceReading> Devices, Dictionary<int, GpuProcessReading> Processes)? Read()
+    {
+        if (!IsAvailable) return null;
+
+        var devices = new List<GpuDeviceReading>();
+        var processes = new Dictionary<int, GpuProcessReading>();
+
+        for (int i = 0; i < _handles.Count; i++)
+        {
+            IntPtr handle = _handles[i];
+
+            var nameBytes = new byte[96];
+            string name = Native.nvmlDeviceGetName(handle, nameBytes, (uint)nameBytes.Length) == Success
+                ? Encoding.ASCII.GetString(nameBytes).TrimEnd('\0')
+                : "NVIDIA GPU";
+
+            double? busy = Native.nvmlDeviceGetUtilizationRates(handle, out uint gpu, out _) == Success ? gpu : null;
+            double? watts = Native.nvmlDeviceGetPowerUsage(handle, out uint mw) == Success ? mw / 1000.0 : null;
+            double? limit = Native.nvmlDeviceGetEnforcedPowerLimit(handle, out uint limitMw) == Success && limitMw > 0
+                ? limitMw / 1000.0 : null;
+
+            devices.Add(new GpuDeviceReading($"nvidia{i}", "NVIDIA", name, busy, watts, limit));
+
+            foreach (var sample in ReadProcessSamples(i, handle))
+            {
+                (double Value, string Engine) best = (sample.Sm, "3D / Compute");
+                if (sample.Enc > best.Value) best = (sample.Enc, "Video Encode");
+                if (sample.Dec > best.Value) best = (sample.Dec, "Video Decode");
+
+                int pid = (int)sample.Pid;
+                double value = Math.Clamp(best.Value, 0, 100);
+
+                if (!processes.TryGetValue(pid, out var existing) || value > existing.UsagePercent)
+                    processes[pid] = new GpuProcessReading(value, value > 0 ? best.Engine : "N/A");
+            }
+        }
+
+        return (devices, processes);
+    }
+
+    private IEnumerable<UtilizationSample> ReadProcessSamples(int index, IntPtr handle)
+    {
+        uint count = 0;
+        int result = Native.nvmlDeviceGetProcessUtilization(handle, null, ref count, _lastSeen[index]);
+        if ((result != InsufficientSize && result != Success) || count == 0) return Array.Empty<UtilizationSample>();
+
+        var buffer = new UtilizationSample[count + 8];
+        uint size = (uint)buffer.Length;
+        if (Native.nvmlDeviceGetProcessUtilization(handle, buffer, ref size, _lastSeen[index]) != Success)
+            return Array.Empty<UtilizationSample>();
+
+        var samples = buffer.Take((int)size).ToList();
+        if (samples.Count > 0) _lastSeen[index] = samples.Max(s => s.TimeStamp);
+
+        return samples.GroupBy(s => s.Pid).Select(g => g.OrderBy(s => s.TimeStamp).Last());
+    }
+
+    public void Dispose()
+    {
+        if (!IsAvailable) return;
+        try { Native.nvmlShutdown(); } catch (DllNotFoundException) { }
+    }
+} 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Power\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Power\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Power\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Power\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Processes\Power\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Services\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Services\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Services\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Services\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Services\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Startup\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Startup\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Startup\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Startup\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Linux\Startup\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\AppHistory\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\AppHistory\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\AppHistory\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\AppHistory\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\AppHistory\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Cpu\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Cpu\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Cpu\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Cpu\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Cpu\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Disk\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Disk\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Disk\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Disk\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Disk\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Gpu\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Memory\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Performance\Netwrok\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Cpu\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Cpu\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Cpu\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Cpu\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Cpu\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Detail\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Detail\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Detail\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Detail\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Detail\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Disk\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Disk\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Disk\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Disk\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Disk\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Gpu\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Gpu\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Gpu\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Gpu\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Gpu\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Memory\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Memory\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Memory\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Memory\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Memory\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Network\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Network\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Network\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Network\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Network\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\NewFolder\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\NewFolder\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\NewFolder\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\NewFolder\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\NewFolder\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Power\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Power\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Power\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Power\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\Power\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\NewFolder\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\NewFolder\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\NewFolder\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\NewFolder\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Processes\User\NewFolder\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Startup\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Startup\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Startup\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Startup\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\Startup\NvmlClient.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\WindowsServices\LinuxGpuMonitor.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\WindowsServices\LinuxGpuUsageCache.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\WindowsServices\GpuModels.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\WindowsServices\SysfsGpuReader.cs ===== 
+ 
+===== D:\studio\WindowsSystemManager\WindowsSystemManager.Infrastructure\Services\Window\WindowsServices\NvmlClient.cs ===== 
