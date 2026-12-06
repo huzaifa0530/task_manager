@@ -133,6 +133,9 @@ namespace WindowsSystemManager.Infrastructure
                 services.AddScoped<IServiceControlService, LinuxServiceControlService>();
                 // Linux branch
                 services.AddSingleton<LinuxStartupStateWriter>();
+
+                services.AddSingleton<LinuxProcessCpuMonitor>();
+                services.AddScoped<IUserPerformanceService, UserPerformanceService>();
                 return services;
             }
 

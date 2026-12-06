@@ -29,7 +29,10 @@ public class ProcessNetworkEtwMonitor : BackgroundService
         TraceEventSession? session = null;
         try
         {
-            session = new TraceEventSession(SessionName);
+            session = new TraceEventSession(SessionName)
+            {
+                StopOnDispose = true
+            };
             _logger.LogInformation("ETW session created.");
             session.EnableKernelProvider(
                 KernelTraceEventParser.Keywords.NetworkTCPIP);
@@ -86,7 +89,7 @@ public class ProcessNetworkEtwMonitor : BackgroundService
             _logger.LogInformation(
                 "TCP and UDP IPv4/IPv6 event handlers registered.");
             using var registration = stoppingToken.Register(
-                () => session?.Dispose());
+            () => session?.Stop(true));
             _logger.LogInformation(
                 "Network ETW event processing started.");
             await Task.Run(

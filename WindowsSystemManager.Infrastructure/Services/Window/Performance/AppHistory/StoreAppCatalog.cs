@@ -29,13 +29,21 @@ public static class StoreAppCatalog
             : match.Groups[2].Value).Trim();
     }
 
+
     public static IReadOnlyList<StoreAppInfo> Load()
     {
 #if WINDOWS
-        var result = new List<StoreAppInfo>();
-        var manager = new PackageManager();
 
-        foreach (var package in manager.FindPackagesForUser(string.Empty))
+
+    var result = new List<StoreAppInfo>();
+    var manager = new PackageManager();
+
+    try
+    {
+        var packages = manager.FindPackagesForUser(string.Empty).ToList();
+
+
+        foreach (var package in packages)
         {
             try
             {
@@ -62,18 +70,29 @@ public static class StoreAppCatalog
                     name,
                     ExtractPublisher(package.Id.Publisher),
                     entry.AppUserModelId ?? ""));
+
+                Console.WriteLine($"APP FOUND: {name}");
             }
-            catch
+            catch (Exception ex)
             {
+                Console.WriteLine($"PACKAGE ERROR: {ex}");
             }
         }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"PACKAGE ENUMERATION ERROR: {ex}");
+    }
 
-        return result
-            .GroupBy(a => a.FamilyName, StringComparer.OrdinalIgnoreCase)
-            .Select(g => g.First())
-            .ToList();
+
+    return result
+        .GroupBy(a => a.FamilyName, StringComparer.OrdinalIgnoreCase)
+        .Select(g => g.First())
+        .ToList();
 #else
+  
         return Array.Empty<StoreAppInfo>();
 #endif
     }
+
 }
