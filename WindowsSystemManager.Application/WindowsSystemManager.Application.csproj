@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <Folder Include="DTOs\window\Peromomance\u\" />
+    <Folder Include="Interfaces\Services.cs\" />
   </ItemGroup>
 
 </Project>

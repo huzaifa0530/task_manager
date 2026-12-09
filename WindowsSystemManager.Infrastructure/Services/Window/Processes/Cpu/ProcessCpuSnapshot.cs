@@ -10,7 +10,7 @@ namespace WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu
 
         public long TotalProcessorTime { get; set; }
 
-        public DateTime LastSampleTime { get; set; }
+        public long LastSampleTime { get; set; }
   
 }
 }

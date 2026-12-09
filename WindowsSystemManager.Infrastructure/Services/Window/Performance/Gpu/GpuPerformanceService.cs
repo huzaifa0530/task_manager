@@ -1,29 +1,36 @@
-﻿using WindowsSystemManager.Application.DTOs.Peromomance;
+﻿
+using WindowsSystemManager.Application.DTOs.Peromomance;
 using WindowsSystemManager.Application.Interfaces.Perfomance;
-using WindowsSystemManager.Application.Interfaces.Perfomance;
+
 namespace WindowsSystemManager.Infrastructure.Services.Window.Performance.Gpu;
 
 public sealed class GpuPerformanceService : IGpuPerformanceService
 {
     private readonly GpuHistoryCache _cache;
-    private readonly GpuHardwareInfoService _hardware;
-    public GpuPerformanceService(GpuHistoryCache cache, GpuHardwareInfoService hardware)
+    private readonly Lazy<GpuHardwareInfo> _hardware;
+
+    public GpuPerformanceService(
+        GpuHistoryCache cache,
+        GpuHardwareInfoService hardware)
     {
         _cache = cache;
-        _hardware = hardware;
+        _hardware = new Lazy<GpuHardwareInfo>(
+            hardware.GetGpuHardwareInfo);
     }
+
     public Task<GpuPerformanceDto> GetGpuPerformanceAsync()
     {
         var current = _cache.GetCurrent();
-        var hardware = _hardware.GetGpuHardwareInfo();
+        var hardware = _hardware.Value;
         var history = _cache.GetHistory();
+
         var dto = new GpuPerformanceDto
         {
             Name = hardware.Name,
             DriverVersion = hardware.DriverVersion,
             DriverDate = hardware.DriverDate,
-            DirectXVersion = hardware.DirectXVersion,       // <-- ADDED
-            FeatureLevel = hardware.FeatureLevel,           // <-- ADDED
+            DirectXVersion = hardware.DirectXVersion,
+            FeatureLevel = hardware.FeatureLevel,
             PhysicalLocation = hardware.PhysicalLocation,
             Usage3D = current.Usage3D,
             UsageCopy = current.UsageCopy,
@@ -31,8 +38,8 @@ public sealed class GpuPerformanceService : IGpuPerformanceService
             UsageVideoProcessing = current.UsageVideoProcessing,
             DedicatedMemoryUsed = current.DedicatedMemoryUsed,
             SharedMemoryUsed = current.SharedMemoryUsed,
-            DedicatedMemoryTotal = hardware.DedicatedMemoryTotal, // <-- ADDED
-            SharedMemoryTotal = hardware.SharedMemoryTotal,       // <-- ADDED
+            DedicatedMemoryTotal = hardware.DedicatedMemoryTotal,
+            SharedMemoryTotal = hardware.SharedMemoryTotal,
             History = history.Select(x => new GpuHistoryDto
             {
                 Timestamp = x.Timestamp,
@@ -42,6 +49,7 @@ public sealed class GpuPerformanceService : IGpuPerformanceService
                 UsageVideoProcessing = x.UsageVideoProcessing
             }).ToList()
         };
+
         return Task.FromResult(dto);
     }
 }

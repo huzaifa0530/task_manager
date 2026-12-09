@@ -101,8 +101,9 @@ public sealed class DiskMonitor : BackgroundService
         foreach (var disk in _hardware.GetDisks())
         {
             string instance = GetInstanceName(disk.DiskNumber);
+
             if (string.IsNullOrWhiteSpace(instance))
-                instance = "_Total";
+                continue;
 
             var counters = new DiskCounters();
             bool success =
@@ -122,32 +123,24 @@ public sealed class DiskMonitor : BackgroundService
     {
         try
         {
-            // Real names from Windows: "0 C: D:", "_Total"
             var names = new PerformanceCounterCategory("PhysicalDisk")
                 .GetInstanceNames();
 
-            // 1. Try exact disk: "0 C: D:"
             var match = names.FirstOrDefault(n =>
-                n.StartsWith(diskNumber.ToString() + " ", StringComparison.Ordinal));
+                n.StartsWith(
+                    diskNumber.ToString() + " ",
+                    StringComparison.Ordinal));
 
             if (!string.IsNullOrWhiteSpace(match))
                 return match;
 
-            // 2. If disk has no letter, try just "0"
-            var match2 = names.FirstOrDefault(n =>
-                n.Equals(diskNumber.ToString(), StringComparison.Ordinal));
-            if (!string.IsNullOrWhiteSpace(match2))
-                return match2;
-
-            // 3. Fallback - this is what typeperf used and it worked
-            if (names.Contains("_Total"))
-                return "_Total";
-
-            return "_Total";
+            return names.FirstOrDefault(n =>
+                n.Equals(diskNumber.ToString(), StringComparison.Ordinal))
+                ?? string.Empty;
         }
         catch
         {
-            return "_Total";
+            return string.Empty;
         }
     }
 
@@ -163,7 +156,7 @@ public sealed class DiskMonitor : BackgroundService
         if (counter == IntPtr.Zero)
             return 0;
         int result = PdhGetFormattedCounterValue(counter, 0x00000200, out _, out var value);
-        if (result != 0 || value.CStatus != 0)
+        if (result != 0 || value.CStatus > 1)
             return 0;
         return double.IsFinite(value.DoubleValue) ? value.DoubleValue : 0;
     }

@@ -217,7 +217,6 @@ public sealed class LinuxProcessService : IProcessService
                         _ => "Unknown"
                     };
 
-                // Store the Linux SID as the dictionary key.
                 sessions[(uint)linuxSessionId] = sessionStatus;
             }
         }
@@ -399,14 +398,15 @@ public sealed class LinuxProcessService : IProcessService
         {
             ProcessId = processId,
             ProcessName = processName,
+            ExecutablePath = ReadExecutablePath(processId),
             MemoryUsage = memoryBytes,
             StartTime = startTime,
             Status = processStatus,
             CPU = cpuUsage,
             Memory = $"{memoryBytes / (1024.0 * 1024.0):F2} MB",
             Disk = diskReadMBps < 0 || diskWriteMBps < 0
-    ? "N/A"
-    : $"Read: {diskReadMBps:F2} MB/s | Write: {diskWriteMBps:F2} MB/s",
+                ? "N/A"
+                : $"Read: {diskReadMBps:F2} MB/s | Write: {diskWriteMBps:F2} MB/s",
             Network =
                 networkUploadBytesPerSecond < 0 ||
                 networkDownloadBytesPerSecond < 0
@@ -425,6 +425,24 @@ public sealed class LinuxProcessService : IProcessService
             SessionId = sessionId,
             SessionStatus = sessionStatus
         };
+    }
+
+    private static string ReadExecutablePath(int processId)
+    {
+        try
+        {
+            string path = Path.Combine(
+                ProcPath,
+                processId.ToString(CultureInfo.InvariantCulture),
+                "exe");
+
+            return new FileInfo(path)
+                .ResolveLinkTarget(true)?.FullName ?? string.Empty;
+        }
+        catch
+        {
+            return string.Empty;
+        }
     }
 
     private static long ReadBootTime()

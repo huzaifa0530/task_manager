@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WindowsSystemManager.Application.DTOs.Processes;
 using WindowsSystemManager.Application.Interfaces.Processes;
-using WindowsSystemManager.Application.Interfaces.Processes;
 
 namespace WindowsSystemManager.API.Controllers.Window;
 
@@ -11,10 +10,14 @@ namespace WindowsSystemManager.API.Controllers.Window;
 public class ProcessesController : ControllerBase
 {
     private readonly IProcessService _processService;
+    private readonly IProcessGroupingService _groupingService;
 
-    public ProcessesController(IProcessService processService)
+    public ProcessesController(
+        IProcessService processService,
+        IProcessGroupingService groupingService)
     {
         _processService = processService;
+        _groupingService = groupingService;
     }
 
     [HttpGet]
@@ -22,6 +25,15 @@ public class ProcessesController : ControllerBase
     {
         var processes = await _processService.GetAllProcesses();
         return Ok(processes);
+    }
+
+    [HttpGet("grouped")]
+    public async Task<ActionResult<List<GroupedProcessDto>>> GetGroupedProcesses()
+    {
+        var processes = await _processService.GetAllProcesses();
+        var groupedProcesses = _groupingService.GroupProcesses(processes);
+
+        return Ok(groupedProcesses);
     }
 
     [HttpGet("{pid:int}")]

@@ -12,6 +12,13 @@ public sealed class CpuHistoryCache
 
     public void Add(double cpuUsage)
     {
+        if (!double.IsFinite(cpuUsage) ||
+            cpuUsage < 0 ||
+            cpuUsage > 100)
+        {
+            return;
+        }
+
         var entry = new CpuHistoryEntry
         {
             Timestamp = DateTime.UtcNow,
@@ -34,8 +41,8 @@ public sealed class CpuHistoryCache
     {
         DateTime cutoff = DateTime.UtcNow - _historyDuration;
 
-        while (_history.TryPeek(out var oldest)
-               && oldest.Timestamp < cutoff)
+        while (_history.TryPeek(out var oldest) &&
+               oldest.Timestamp < cutoff)
         {
             _history.TryDequeue(out _);
         }

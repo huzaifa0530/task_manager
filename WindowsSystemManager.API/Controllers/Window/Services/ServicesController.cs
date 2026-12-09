@@ -1,5 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using System.Diagnostics;
+using System.Net;
 using WindowsSystemManager.Application.DTOs.Services;
 using WindowsSystemManager.Application.Interfaces.Services;
 
@@ -76,7 +78,39 @@ public class ServicesController : ControllerBase
 
         return ToActionResult(result);
     }
+    // POST api/Services/open-console
+    [HttpPost("open-console")]
+    public IActionResult OpenConsole([FromBody] OpenConsoleRequest request)
+    {
+        var remote = HttpContext.Connection.RemoteIpAddress;
+        if (remote is null || !IPAddress.IsLoopback(remote))
+            return StatusCode(403, new { message = "Only allowed from localhost." });
 
+        try
+        {
+            var psi = new ProcessStartInfo
+            {
+                FileName = "mmc.exe",
+                Arguments = "services.msc",
+                UseShellExecute = true,
+            };
+
+            System.Diagnostics.Process.Start(psi);
+
+            return Ok(new
+            {
+                message = "Services console opened.",
+                service = request?.ServiceName ?? null,
+            });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new
+            {
+                message = $"Failed to open Services console: {ex.Message}",
+            });
+        }
+    }
     private IActionResult ToActionResult(ServiceActionResult result)
     {
         return result.Error switch
@@ -90,3 +124,4 @@ public class ServicesController : ControllerBase
         };
     }
 }
+public record OpenConsoleRequest(string? ServiceName);

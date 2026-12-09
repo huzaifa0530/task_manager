@@ -3430,3 +3430,1916 @@ Repair completed. Database corruption has been repaired!
 
 ***** Eseutil completed in 6 seconds
 
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_87799366f3a64eb199ac9c639199f562\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_87799366f3a64eb199ac9c639199f562\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_87799366f3a64eb199ac9c639199f562\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	3752:	checking table "MSysLocales" (7)
+MSysLocales:	3752:	checking data
+MSysLocales:	3752:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	3752:	checking table "MSysObjids" (6)
+MSysObjids:	3752:	checking data
+MSysObjids:	3752:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	3752:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	3752:	checking data
+SruDbCheckpointTable:	3752:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	3752:	rebuilding and comparing indexes
+SruDbCheckpointTable:	3752:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	3752:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	3752:	checking data
+SruDbIdMapTable:	3752:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	3752:	rebuilding and comparing indexes
+SruDbIdMapTable:	3752:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 4 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	3752:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	3752:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	3752:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	3752:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	3752:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	3752:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	3752:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	3752:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	3752:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	3752:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	3752:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	3752:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	ERROR: page 3684: dbtime is larger than database dbtime (0x1da5fa2, 0x1da5f77)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	ERROR: page 2900: dbtime is larger than database dbtime (0x1da5fa3, 0x1da5f77)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	ERROR: page 9120: dbtime is larger than database dbtime (0x1da5fa1, 0x1da5f77)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	ERROR: page 9121: dbtime is larger than database dbtime (0x1da5f9e, 0x1da5f77)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	ERROR: page 9122: dbtime is larger than database dbtime (0x1da5fa4, 0x1da5f77)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	rebuilding and comparing indexes
+ERROR: Table "{973F5D5C-1D90-4944-BE8E-24B94231A174}", Index "UserIdTimeStamp":  ERROR: index entry 4681 [7674:0] (objid 22) inconsistent
+ERROR: 	key in database (19 bytes): 7f 80 00 00 02 7f c0 e6 e2 32 44 44 44 44 7f 80 00 7c 06
+ERROR: 	data in database (14 bytes): 7f c0 e6 e2 32 44 44 44 44 7f 80 00 7c 06
+ERROR: 	calculated key (19 bytes): 7f 80 00 00 02 7f c0 e6 a3 ae 60 b6 0b 61 7f 80 01 fb 07
+ERROR: 	calculated data (14 bytes): 7f c0 e6 a3 ae 60 b6 0b 61 7f 80 01 fb 07
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:		Indexes will be rebuilt
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" is corrupted
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:		data: 21 (163)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:		primary index
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:		index "AutoIncIdIndex": 23 (165)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:		index "UserIdTimeStamp": 22 (164)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	3752:	ERROR: integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error -1206 (0xfffffb4a) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3752:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3752:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3752:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3752:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3752:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3752:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3752:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	3752:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	3752:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	3752:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	3752:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	3752:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	3752:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3752:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3752:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3752:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3752:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3752:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3752:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	3752:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	3752:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	3752:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	3752:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	3752:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	3752:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3752:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3752:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3752:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3752:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3752:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3752:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3752:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3752:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3752:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3752:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3752:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3752:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_87799366f3a64eb199ac9c639199f562\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 10:48:42.831 Rand:1192883341 Computer:
+scanning the database from page 1 to page 21254
+page 1407 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 1408 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2175 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2177 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2179 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2901 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2902 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2903 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2904 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 8975 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8976 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8977 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8978 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8979 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8980 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8981 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8982 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8983 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8984 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8985 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8986 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8987 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8988 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8989 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 8990 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 9123 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9124 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9125 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9126 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9127 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9487 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9488 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9489 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9490 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9491 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9492 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9493 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9494 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9495 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9496 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9497 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9498 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9499 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9500 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9501 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9502 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10415 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10416 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10417 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10418 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10419 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10420 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10421 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10422 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10423 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10424 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10425 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10426 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10427 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10428 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10429 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10430 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11455 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11456 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11457 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11458 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11459 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11460 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11461 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11462 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11463 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11464 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11465 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11466 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11467 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11468 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11469 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11470 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11887 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11888 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11889 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11890 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11891 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11892 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11893 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11894 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11895 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11896 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11897 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11898 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11899 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11900 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11901 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11902 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 14319 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14320 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14321 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14322 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14323 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14324 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14325 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14326 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14327 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14328 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14329 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14330 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14331 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14332 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14333 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14334 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14895 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14896 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14897 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14898 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14899 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14900 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14901 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14902 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14903 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14904 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14905 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14906 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14907 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14908 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14909 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14910 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16655 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16656 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16657 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16658 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16659 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16660 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16661 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16662 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16663 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16664 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16665 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16666 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16667 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16668 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16669 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16670 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16943 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16944 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16945 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16946 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16947 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16948 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16949 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16950 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16951 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16952 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16953 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16954 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16955 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16956 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16957 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16958 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 17023 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17024 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17025 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17026 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17027 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17028 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17029 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17030 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17031 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17032 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17033 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17034 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17035 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17036 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17037 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17038 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17311 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17312 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17313 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17314 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17315 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17316 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17317 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17318 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17319 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17320 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17321 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17322 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17323 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17324 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17325 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17326 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19423 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19424 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19425 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19426 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19427 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19428 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19429 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19430 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19431 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19432 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19433 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19434 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19435 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19436 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19437 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19438 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19871 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19872 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19873 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19874 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19875 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19876 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19877 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19878 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19879 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19880 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19881 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19882 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19883 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19884 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19885 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19886 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 21199 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21200 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21201 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21202 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21203 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21204 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21205 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21206 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21207 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21208 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21209 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21210 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21211 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21212 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21213 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21214 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+changing signature of C:\Users\user\AppData\Local\Temp\srum_87799366f3a64eb199ac9c639199f562\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 10:48:43.281 Rand:1282326139 Computer:
+
+Deleting unicode fixup table.
+
+Deleting MSObjids.
+
+Deleting MSysLocales.
+repairing table "{973F5D5C-1D90-4944-BE8E-24B94231A174}"
+fixing records
+fixing long value refcounts
+rebuilding indexes
+creating new FDP with 3 pages starting at 8959
+creating new FDP with 3 pages starting at 8962
+Closing and detaching database (for MSO dependent table fixups).
+Reattaching database (for MSO dependent table fixups).
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 6 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_3f73c80788d24c52afd71835ae9324c8\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_3f73c80788d24c52afd71835ae9324c8\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_3f73c80788d24c52afd71835ae9324c8\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	12624:	checking table "MSysLocales" (7)
+MSysLocales:	12624:	checking data
+MSysLocales:	12624:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	12624:	checking table "MSysObjids" (6)
+MSysObjids:	12624:	checking data
+MSysObjids:	12624:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	12624:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	12624:	checking data
+SruDbCheckpointTable:	12624:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	12624:	rebuilding and comparing indexes
+SruDbCheckpointTable:	12624:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	12624:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	12624:	checking data
+SruDbIdMapTable:	12624:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	12624:	rebuilding and comparing indexes
+SruDbIdMapTable:	12624:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 0 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	12624:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	12624:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	12624:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	12624:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	12624:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	12624:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	12624:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	12624:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	12624:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	12624:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	12624:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	12624:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	12624:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	12624:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	12624:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	12624:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	12624:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	12624:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	12624:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	12624:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	12624:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	12624:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	12624:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	12624:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	12624:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	12624:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	12624:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	12624:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	12624:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	12624:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	12624:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	12624:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	12624:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	12624:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	12624:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	12624:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	12624:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	12624:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	12624:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	12624:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	12624:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	12624:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	12624:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	12624:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	12624:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	12624:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	12624:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	12624:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	12624:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	12624:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	12624:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	12624:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	12624:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	12624:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	12624:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_3f73c80788d24c52afd71835ae9324c8\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 11:25:59.916 Rand:2209112350 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_3f73c80788d24c52afd71835ae9324c8\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 11:26:00.267 Rand:3268205410 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 3 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_acda1f57c2794627b5b1f0d4537675da\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_acda1f57c2794627b5b1f0d4537675da\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_acda1f57c2794627b5b1f0d4537675da\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	6916:	checking table "MSysLocales" (7)
+MSysLocales:	6916:	checking data
+MSysLocales:	6916:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	6916:	checking table "MSysObjids" (6)
+MSysObjids:	6916:	checking data
+MSysObjids:	6916:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	6916:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	6916:	checking data
+SruDbCheckpointTable:	6916:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	6916:	rebuilding and comparing indexes
+SruDbCheckpointTable:	6916:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	6916:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	6916:	checking data
+SruDbIdMapTable:	6916:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	6916:	rebuilding and comparing indexes
+SruDbIdMapTable:	6916:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 0 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	6916:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	6916:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	6916:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	6916:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	6916:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	6916:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	6916:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	6916:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	6916:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	6916:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	6916:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	6916:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	6916:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	6916:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	6916:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	6916:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	6916:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	6916:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	6916:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	6916:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	6916:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	6916:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	6916:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	6916:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	6916:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	6916:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	6916:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	6916:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	6916:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	6916:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	6916:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	6916:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	6916:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	6916:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	6916:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	6916:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	6916:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	6916:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	6916:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	6916:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	6916:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	6916:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	6916:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	6916:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	6916:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	6916:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	6916:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	6916:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	6916:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	6916:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	6916:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	6916:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	6916:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	6916:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	6916:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_acda1f57c2794627b5b1f0d4537675da\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 11:46:02.029 Rand:4279500476 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_acda1f57c2794627b5b1f0d4537675da\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 11:46:02.345 Rand:3909491787 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 2 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_375295800a64441ba28e46b202e280f7\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_375295800a64441ba28e46b202e280f7\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_375295800a64441ba28e46b202e280f7\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	14112:	checking table "MSysLocales" (7)
+MSysLocales:	14112:	checking data
+MSysLocales:	14112:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	14112:	checking table "MSysObjids" (6)
+MSysObjids:	14112:	checking data
+MSysObjids:	14112:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	14112:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	14112:	checking data
+SruDbCheckpointTable:	14112:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	14112:	rebuilding and comparing indexes
+SruDbCheckpointTable:	14112:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	14112:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	14112:	checking data
+SruDbIdMapTable:	14112:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	14112:	rebuilding and comparing indexes
+SruDbIdMapTable:	14112:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 1 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	14112:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	14112:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	14112:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	14112:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	14112:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	14112:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	14112:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	14112:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	14112:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	14112:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	14112:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	14112:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	14112:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	14112:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	14112:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	14112:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	14112:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	14112:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	14112:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	14112:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	14112:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	14112:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	14112:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	14112:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	14112:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	14112:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	14112:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	14112:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	14112:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	14112:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	14112:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	14112:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	14112:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	14112:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	14112:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	14112:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	14112:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	14112:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	14112:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	14112:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	14112:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	14112:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	14112:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	14112:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	14112:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	14112:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	14112:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	14112:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	14112:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	14112:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	14112:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	14112:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	14112:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	14112:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	14112:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_375295800a64441ba28e46b202e280f7\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 12:02:44.751 Rand:2960776676 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_375295800a64441ba28e46b202e280f7\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 12:02:45.041 Rand:1680232835 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 3 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_e164e4f309914ab68a5ea398ca4ee748\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_e164e4f309914ab68a5ea398ca4ee748\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_e164e4f309914ab68a5ea398ca4ee748\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	4508:	checking table "MSysLocales" (7)
+MSysLocales:	4508:	checking data
+MSysLocales:	4508:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	4508:	checking table "MSysObjids" (6)
+MSysObjids:	4508:	checking data
+MSysObjids:	4508:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	4508:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	4508:	checking data
+SruDbCheckpointTable:	4508:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	4508:	rebuilding and comparing indexes
+SruDbCheckpointTable:	4508:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	4508:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	4508:	checking data
+SruDbIdMapTable:	4508:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	4508:	rebuilding and comparing indexes
+SruDbIdMapTable:	4508:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 3 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	4508:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	4508:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	4508:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	4508:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	4508:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	4508:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	4508:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	4508:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	4508:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	4508:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	4508:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	4508:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	4508:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	4508:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	4508:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	4508:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	4508:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	4508:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	4508:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	4508:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	4508:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	4508:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	4508:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	4508:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	4508:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	4508:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	4508:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	4508:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	4508:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	4508:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	4508:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	4508:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	4508:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	4508:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	4508:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	4508:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	4508:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	4508:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	4508:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	4508:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	4508:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	4508:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	4508:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	4508:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	4508:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	4508:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	4508:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	4508:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	4508:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	4508:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	4508:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	4508:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	4508:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	4508:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	4508:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_e164e4f309914ab68a5ea398ca4ee748\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 12:12:45.598 Rand:759317678 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_e164e4f309914ab68a5ea398ca4ee748\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 12:12:45.991 Rand:2314938768 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 6 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_54c59490a5b14523b66669a5060782be\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_54c59490a5b14523b66669a5060782be\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_54c59490a5b14523b66669a5060782be\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	5552:	checking table "MSysLocales" (7)
+MSysLocales:	5552:	checking data
+MSysLocales:	5552:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	5552:	checking table "MSysObjids" (6)
+MSysObjids:	5552:	checking data
+MSysObjids:	5552:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	5552:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	5552:	checking data
+SruDbCheckpointTable:	5552:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	5552:	rebuilding and comparing indexes
+SruDbCheckpointTable:	5552:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	5552:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	5552:	checking data
+SruDbIdMapTable:	5552:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	5552:	rebuilding and comparing indexes
+SruDbIdMapTable:	5552:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 1 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5552:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5552:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5552:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5552:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5552:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5552:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5552:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5552:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5552:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5552:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5552:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5552:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 896: dbtime is larger than database dbtime (0x1db376c, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 3453: dbtime is larger than database dbtime (0x1db376f, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 3692: dbtime is larger than database dbtime (0x1db376f, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 3693: dbtime is larger than database dbtime (0x1db3781, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 900: dbtime is larger than database dbtime (0x1db376f, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 2903: dbtime is larger than database dbtime (0x1db3782, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 9125: dbtime is larger than database dbtime (0x1db375f, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 9126: dbtime is larger than database dbtime (0x1db3780, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 9131: dbtime is larger than database dbtime (0x1db3765, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 9121: dbtime is larger than database dbtime (0x1db3774, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 9133: dbtime is larger than database dbtime (0x1db3785, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: page 9124: dbtime is larger than database dbtime (0x1db3783, 0x1db3759)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	rebuilding and comparing indexes
+ERROR: Table "{973F5D5C-1D90-4944-BE8E-24B94231A174}", Index "UserIdTimeStamp":  ERROR: index entry 25940 [9133:1] (objid 22) inconsistent
+ERROR: 	key in database (19 bytes): 7f 80 00 03 40 7f c0 e6 9c 35 11 11 11 11 7f 80 01 54 52
+ERROR: 	data in database (14 bytes): 7f c0 e6 9c 35 11 11 11 11 7f 80 01 54 52
+ERROR: 	calculated key (19 bytes): 7f 80 00 03 40 7f c0 e6 9c 34 f4 9f 49 f5 7f 80 01 54 4e
+ERROR: 	calculated data (14 bytes): 7f c0 e6 9c 34 f4 9f 49 f5 7f 80 01 54 4e
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:		Indexes will be rebuilt
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" is corrupted
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:		data: 21 (163)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:		primary index
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:		index "AutoIncIdIndex": 23 (165)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:		index "UserIdTimeStamp": 22 (164)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5552:	ERROR: integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error -1206 (0xfffffb4a) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5552:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5552:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5552:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5552:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5552:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5552:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5552:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5552:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5552:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5552:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5552:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5552:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5552:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5552:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5552:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5552:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5552:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5552:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5552:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	5552:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	5552:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	5552:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	5552:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	5552:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	5552:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5552:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5552:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5552:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5552:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5552:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5552:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5552:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5552:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5552:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5552:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5552:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5552:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_54c59490a5b14523b66669a5060782be\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 15:46:39.983 Rand:2946313956 Computer:
+scanning the database from page 1 to page 21254
+page 1407 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 1408 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2175 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2176 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2177 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2179 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2904 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2905 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2906 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 9127 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9128 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9129 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9132 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9487 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9488 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9489 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9490 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9491 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9492 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9493 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9494 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9495 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9496 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9497 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9498 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9499 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9500 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9501 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9502 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10415 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10416 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10417 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10418 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10419 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10420 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10421 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10422 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10423 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10424 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10425 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10426 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10427 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10428 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10429 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10430 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11455 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11456 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11457 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11458 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11459 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11460 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11461 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11462 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11463 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11464 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11465 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11466 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11467 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11468 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11469 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11470 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11887 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11888 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11889 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11890 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11891 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11892 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11893 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11894 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11895 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11896 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11897 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11898 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11899 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11900 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11901 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11902 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 14319 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14320 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14321 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14322 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14323 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14324 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14325 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14326 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14327 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14328 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14329 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14330 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14331 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14332 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14333 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14334 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14895 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14896 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14897 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14898 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14899 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14900 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14901 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14902 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14903 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14904 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14905 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14906 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14907 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14908 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14909 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14910 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16655 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16656 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16657 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16658 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16659 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16660 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16661 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16662 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16663 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16664 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16665 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16666 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16667 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16668 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16669 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16670 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16943 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16944 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16945 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16946 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16947 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16948 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16949 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16950 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16951 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16952 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16953 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16954 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16955 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16956 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16957 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16958 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 17023 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17024 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17025 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17026 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17027 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17028 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17029 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17030 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17031 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17032 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17033 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17034 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17035 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17036 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17037 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17038 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17311 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17312 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17313 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17314 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17315 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17316 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17317 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17318 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17319 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17320 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17321 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17322 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17323 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17324 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17325 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17326 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19423 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19424 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19425 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19426 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19427 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19428 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19429 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19430 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19431 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19432 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19433 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19434 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19435 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19436 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19437 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19438 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19871 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19872 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19873 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19874 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19875 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19876 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19877 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19878 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19879 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19880 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19881 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19882 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19883 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19884 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19885 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19886 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 21199 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21200 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21201 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21202 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21203 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21204 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21205 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21206 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21207 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21208 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21209 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21210 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21211 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21212 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21213 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21214 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+changing signature of C:\Users\user\AppData\Local\Temp\srum_54c59490a5b14523b66669a5060782be\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 15:46:41.905 Rand:363591774 Computer:
+
+Deleting unicode fixup table.
+
+Deleting MSObjids.
+
+Deleting MSysLocales.
+repairing table "{973F5D5C-1D90-4944-BE8E-24B94231A174}"
+fixing records
+fixing long value refcounts
+rebuilding indexes
+creating new FDP with 3 pages starting at 1263
+creating new FDP with 3 pages starting at 1266
+Closing and detaching database (for MSO dependent table fixups).
+Reattaching database (for MSO dependent table fixups).
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 5 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_893f1683b81f4305b6164635eca53451\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_893f1683b81f4305b6164635eca53451\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_893f1683b81f4305b6164635eca53451\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	5212:	checking table "MSysLocales" (7)
+MSysLocales:	5212:	checking data
+MSysLocales:	5212:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	5212:	checking table "MSysObjids" (6)
+MSysObjids:	5212:	checking data
+MSysObjids:	5212:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	5212:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	5212:	checking data
+SruDbCheckpointTable:	5212:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	5212:	rebuilding and comparing indexes
+SruDbCheckpointTable:	5212:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	5212:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	5212:	checking data
+SruDbIdMapTable:	5212:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	5212:	rebuilding and comparing indexes
+SruDbIdMapTable:	5212:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 2 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5212:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5212:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5212:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5212:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5212:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	5212:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5212:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5212:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5212:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5212:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5212:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	5212:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	ERROR: page 4337: dbtime is larger than database dbtime (0x1db768e, 0x1db766d)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	ERROR: page 4338: dbtime is larger than database dbtime (0x1db7697, 0x1db766d)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	ERROR: page 9130: dbtime is larger than database dbtime (0x1db7690, 0x1db766d)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	ERROR: page 9125: dbtime is larger than database dbtime (0x1db7673, 0x1db766d)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	ERROR: page 9134: dbtime is larger than database dbtime (0x1db7696, 0x1db766d)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	rebuilding and comparing indexes
+ERROR: Table "{973F5D5C-1D90-4944-BE8E-24B94231A174}", Index "UserIdTimeStamp":  ERROR: index entry 4686 [9125:35] (objid 22) inconsistent
+ERROR: 	key in database (19 bytes): 7f 80 00 00 02 7f c0 e6 a3 b6 a4 fa 4f a5 7f 80 01 fd 1c
+ERROR: 	data in database (14 bytes): 7f c0 e6 a3 b6 a4 fa 4f a5 7f 80 01 fd 1c
+ERROR: 	calculated key (19 bytes): 7f 80 00 00 02 7f c0 e6 e2 32 44 44 44 44 7f 80 00 7c 06
+ERROR: 	calculated data (14 bytes): 7f c0 e6 e2 32 44 44 44 44 7f 80 00 7c 06
+ERROR: Table "{973F5D5C-1D90-4944-BE8E-24B94231A174}", Index "AutoIncIdIndex":  ERROR: index entry 718 [2908:0] (objid 23) inconsistent
+ERROR: 	key in database (5 bytes): 7f 80 01 54 c2
+ERROR: 	data in database (14 bytes): 7f c0 e6 9c 36 88 88 88 89 7f 80 01 54 c2
+ERROR: 	calculated key (5 bytes): 7f 80 01 54 c6
+ERROR: 	calculated data (14 bytes): 7f c0 e6 9c 36 a4 fa 4f a5 7f 80 01 54 c6
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:		Indexes will be rebuilt
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" is corrupted
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:		data: 21 (163)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:		primary index
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:		index "AutoIncIdIndex": 23 (165)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:		index "UserIdTimeStamp": 22 (164)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	5212:	ERROR: integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error -1206 (0xfffffb4a) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	5212:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5212:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5212:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5212:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5212:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5212:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	5212:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5212:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5212:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5212:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5212:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5212:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	5212:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5212:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5212:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5212:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5212:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5212:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	5212:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	5212:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	5212:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	5212:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	5212:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	5212:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	5212:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5212:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5212:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5212:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5212:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5212:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	5212:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5212:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5212:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5212:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5212:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5212:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	5212:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_893f1683b81f4305b6164635eca53451\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 17:00:02.919 Rand:1776895554 Computer:
+scanning the database from page 1 to page 21254
+page 1407 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 1408 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2175 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2176 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2177 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2179 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 2905 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2906 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 2907 (objidFDP: 23, objidInsert: 21) is available to objid 23. ignoring
+page 9127 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9128 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9129 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9132 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9133 (objidFDP: 22, objidInsert: 21) is available to objid 22. ignoring
+page 9487 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9488 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9489 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9490 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9491 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9492 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9493 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9494 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9495 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9496 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9497 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9498 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9499 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9500 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9501 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 9502 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10415 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10416 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10417 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10418 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10419 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10420 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10421 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10422 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10423 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10424 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10425 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10426 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10427 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10428 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10429 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 10430 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11455 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11456 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11457 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11458 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11459 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11460 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11461 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11462 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11463 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11464 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11465 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11466 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11467 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11468 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11469 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11470 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 11887 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11888 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11889 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11890 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11891 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11892 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11893 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11894 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11895 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11896 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11897 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11898 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11899 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11900 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11901 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 11902 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 14319 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14320 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14321 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14322 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14323 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14324 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14325 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14326 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14327 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14328 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14329 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14330 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14331 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14332 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14333 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14334 (objidFDP: 23, objidInsert: 21) is available to objid 1. ignoring
+page 14895 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14896 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14897 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14898 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14899 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14900 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14901 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14902 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14903 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14904 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14905 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14906 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14907 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14908 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14909 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 14910 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16655 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16656 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16657 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16658 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16659 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16660 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16661 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16662 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16663 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16664 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16665 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16666 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16667 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16668 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16669 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16670 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 16943 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16944 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16945 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16946 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16947 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16948 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16949 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16950 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16951 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16952 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16953 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16954 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16955 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16956 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16957 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 16958 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 17023 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17024 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17025 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17026 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17027 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17028 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17029 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17030 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17031 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17032 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17033 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17034 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17035 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17036 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17037 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17038 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17311 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17312 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17313 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17314 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17315 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17316 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17317 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17318 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17319 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17320 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17321 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17322 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17323 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17324 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17325 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 17326 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19423 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19424 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19425 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19426 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19427 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19428 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19429 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19430 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19431 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19432 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19433 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19434 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19435 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19436 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19437 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19438 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 19871 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19872 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19873 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19874 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19875 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19876 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19877 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19878 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19879 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19880 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19881 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19882 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19883 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19884 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19885 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 19886 (objidFDP: 22, objidInsert: 21) is available to objid 1. ignoring
+page 21199 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21200 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21201 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21202 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21203 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21204 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21205 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21206 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21207 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21208 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21209 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21210 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21211 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21212 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21213 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+page 21214 (objidFDP: 21, objidInsert: 21) is available to objid 1. ignoring
+changing signature of C:\Users\user\AppData\Local\Temp\srum_893f1683b81f4305b6164635eca53451\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 17:00:03.828 Rand:1366464860 Computer:
+
+Deleting unicode fixup table.
+
+Deleting MSObjids.
+
+Deleting MSysLocales.
+repairing table "{973F5D5C-1D90-4944-BE8E-24B94231A174}"
+fixing records
+fixing long value refcounts
+rebuilding indexes
+creating new FDP with 3 pages starting at 1263
+creating new FDP with 3 pages starting at 1266
+Closing and detaching database (for MSO dependent table fixups).
+Reattaching database (for MSO dependent table fixups).
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 5 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_24d7998e2f114ae28e052ef5e542b427\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_24d7998e2f114ae28e052ef5e542b427\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_24d7998e2f114ae28e052ef5e542b427\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	3648:	checking table "MSysLocales" (7)
+MSysLocales:	3648:	checking data
+MSysLocales:	3648:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	3648:	checking table "MSysObjids" (6)
+MSysObjids:	3648:	checking data
+MSysObjids:	3648:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	3648:	checking table "SruDbIdMapTable" (8)
+SruDbCheckpointTable:	7896:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	7896:	checking data
+SruDbCheckpointTable:	7896:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	7896:	rebuilding and comparing indexes
+SruDbCheckpointTable:	7896:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	7896:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+SruDbIdMapTable:	3648:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	7896:	checking data
+SruDbIdMapTable:	3648:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	3648:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	7896:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	7896:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	7896:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	7896:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 1 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	7896:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	7896:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	7896:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	7896:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	7896:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	7896:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	7896:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	7896:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	7896:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	7896:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	7896:	rebuilding and comparing indexes
+SruDbIdMapTable:	3648:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 2 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	7896:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	3648:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	7896:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3648:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3648:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3648:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3648:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3648:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	7896:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	3648:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3648:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3648:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3648:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3648:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3648:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	3648:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	3648:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	3648:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	3648:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	3648:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	3648:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	3648:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3648:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3648:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3648:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3648:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3648:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	7896:	checking index "AutoIncIdIndex" (20)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	3648:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3648:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3648:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3648:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3648:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3648:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	3648:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	7896:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	7896:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	7896:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_24d7998e2f114ae28e052ef5e542b427\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 17:16:34.683 Rand:129635216 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_24d7998e2f114ae28e052ef5e542b427\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 17:16:35.173 Rand:3339783328 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 4 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_33af4216dbce46e2ba62d2d9c1a92d2c\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_33af4216dbce46e2ba62d2d9c1a92d2c\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_33af4216dbce46e2ba62d2d9c1a92d2c\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	13044:	checking table "MSysLocales" (7)
+MSysLocales:	13044:	checking data
+MSysLocales:	13044:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	13044:	checking table "MSysObjids" (6)
+MSysObjids:	13044:	checking data
+MSysObjids:	13044:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	13044:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	13044:	checking data
+SruDbCheckpointTable:	13044:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	13044:	rebuilding and comparing indexes
+SruDbCheckpointTable:	13044:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	13044:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	13044:	checking data
+SruDbIdMapTable:	13044:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	13044:	rebuilding and comparing indexes
+SruDbIdMapTable:	13044:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 2 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	13044:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	13044:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	13044:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	13044:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	13044:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	13044:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 0 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	13044:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	13044:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	13044:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	13044:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	13044:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	13044:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	13044:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	13044:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	13044:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	13044:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	13044:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	13044:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	13044:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	13044:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	13044:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	13044:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	13044:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	13044:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	13044:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	13044:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	13044:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	13044:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	13044:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	13044:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	13044:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	13044:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	13044:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	13044:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	13044:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	13044:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	13044:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	13044:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	13044:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	13044:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	13044:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	13044:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	13044:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	13044:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	13044:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	13044:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	13044:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	13044:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	13044:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	13044:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	13044:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	13044:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	13044:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	13044:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	13044:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_33af4216dbce46e2ba62d2d9c1a92d2c\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 17:22:23.925 Rand:2664054778 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_33af4216dbce46e2ba62d2d9c1a92d2c\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 17:22:24.299 Rand:1461184737 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 5 seconds
+
+***** Repair of database 'C:\Users\user\AppData\Local\Temp\srum_c1946c1140794928aec95d8ac88e15d3\SRUDB.dat' started [ESENT version 10.00.19045.0000, (ESENT[10.0.19045.0] RETAIL RTM MBCS)]
+
+search for 'ERROR:' to find errors
+search for 'WARNING:' to find warnings
+checking database header
+ERROR: database was not shutdown cleanly (Dirty Shutdown)
+database file "C:\Users\user\AppData\Local\Temp\srum_c1946c1140794928aec95d8ac88e15d3\SRUDB.dat" is 87064576 bytes
+database file "C:\Users\user\AppData\Local\Temp\srum_c1946c1140794928aec95d8ac88e15d3\SRUDB.dat" is 87064576 bytes on disk.
+Creating 16 threads
+checking SystemRoot
+SystemRoot (OE)
+SystemRoot (AE)
+checking system tables
+MSysObjects 
+MSysObjectsShadow 
+MSysObjects Name
+MSysObjects RootObjects
+rebuilding and comparing indexes
+checking logical consistency of system tables
+MSysObjects
+MSysObjectsShadow
+MSysObjids
+MSysLocales:	9688:	checking table "MSysLocales" (7)
+MSysLocales:	9688:	checking data
+MSysLocales:	9688:	integrity-check of table "MSysLocales" (7) finishes with error 0 (0x0) after 0 seconds
+MSysObjids:	9688:	checking table "MSysObjids" (6)
+MSysObjids:	9688:	checking data
+MSysObjids:	9688:	integrity-check of table "MSysObjids" (6) finishes with error 0 (0x0) after 0 seconds
+SruDbCheckpointTable:	9688:	checking table "SruDbCheckpointTable" (10)
+SruDbCheckpointTable:	9688:	checking data
+SruDbCheckpointTable:	9688:	checking index "IdSeqNumberIndex" (11)
+SruDbCheckpointTable:	9688:	rebuilding and comparing indexes
+SruDbCheckpointTable:	9688:	integrity-check of table "SruDbCheckpointTable" (10) finishes with error 0 (0x0) after 0 seconds
+SruDbIdMapTable:	9688:	checking table "SruDbIdMapTable" (8)
+SruDbIdMapTable:	9688:	checking data
+SruDbIdMapTable:	9688:	checking index "IdTypeIdBlob" (9)
+SruDbIdMapTable:	9688:	rebuilding and comparing indexes
+SruDbIdMapTable:	9688:	integrity-check of table "SruDbIdMapTable" (8) finishes with error 0 (0x0) after 3 seconds
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	9688:	checking table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	9688:	checking data
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	9688:	checking index "AutoIncIdIndex" (14)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	9688:	checking index "UserIdTimeStamp" (13)
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	9688:	rebuilding and comparing indexes
+{5C8CF1C7-7257-4F13-B223-970EF5939312}:	9688:	integrity-check of table "{5C8CF1C7-7257-4F13-B223-970EF5939312}" (12) finishes with error 0 (0x0) after 1 seconds
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	9688:	checking table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	9688:	checking data
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	9688:	checking index "AutoIncIdIndex" (17)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	9688:	checking index "UserIdTimeStamp" (16)
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	9688:	rebuilding and comparing indexes
+{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}:	9688:	integrity-check of table "{7ACBBAA3-D029-4BE4-9A7A-0885927F1D8F}" (15) finishes with error 0 (0x0) after 0 seconds
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	9688:	checking table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	9688:	checking data
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	9688:	checking index "AutoIncIdIndex" (23)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	9688:	checking index "UserIdTimeStamp" (22)
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	9688:	rebuilding and comparing indexes
+{973F5D5C-1D90-4944-BE8E-24B94231A174}:	9688:	integrity-check of table "{973F5D5C-1D90-4944-BE8E-24B94231A174}" (21) finishes with error 0 (0x0) after 0 seconds
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	checking table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	checking data
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	checking index "AppIdIndex" (42)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	checking index "AutoIncIdIndex" (41)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	checking index "UserIdTimeStamp" (40)
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	rebuilding and comparing indexes
+{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}:	9688:	integrity-check of table "{B6D82AF1-F780-4E17-8077-6CB9AD8A6FC4}" (39) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	9688:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	9688:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	9688:	checking index "AutoIncIdIndex" (26)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	9688:	checking index "UserIdTimeStamp" (25)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	9688:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}:	9688:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA86}" (24) finishes with error 0 (0x0) after 0 seconds
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	9688:	checking table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	9688:	checking data
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	9688:	checking index "AutoIncIdIndex" (20)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	9688:	checking index "UserIdTimeStamp" (19)
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	9688:	rebuilding and comparing indexes
+{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}:	9688:	integrity-check of table "{D10CA2FE-6FCF-4F6D-848E-B2E99266FA89}" (18) finishes with error 0 (0x0) after 0 seconds
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	9688:	checking table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	9688:	checking data
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	9688:	checking index "AutoIncIdIndex" (32)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	9688:	checking index "UserIdTimeStamp" (31)
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	9688:	rebuilding and comparing indexes
+{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}:	9688:	integrity-check of table "{DA73FB89-2BEA-4DDC-86B8-6E048C6DA477}" (30) finishes with error 0 (0x0) after 0 seconds
+{DD6636C4-8929-4683-974E-22C046A43763}:	9688:	checking table "{DD6636C4-8929-4683-974E-22C046A43763}" (27)
+{DD6636C4-8929-4683-974E-22C046A43763}:	9688:	checking data
+{DD6636C4-8929-4683-974E-22C046A43763}:	9688:	checking index "AutoIncIdIndex" (29)
+{DD6636C4-8929-4683-974E-22C046A43763}:	9688:	checking index "UserIdTimeStamp" (28)
+{DD6636C4-8929-4683-974E-22C046A43763}:	9688:	rebuilding and comparing indexes
+{DD6636C4-8929-4683-974E-22C046A43763}:	9688:	integrity-check of table "{DD6636C4-8929-4683-974E-22C046A43763}" (27) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	9688:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	9688:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	9688:	checking index "AutoIncIdIndex" (35)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	9688:	checking index "UserIdTimeStamp" (34)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	9688:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}:	9688:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}" (33) finishes with error 0 (0x0) after 0 seconds
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	9688:	checking table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	9688:	checking data
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	9688:	checking index "AutoIncIdIndex" (38)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	9688:	checking index "UserIdTimeStamp" (37)
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	9688:	rebuilding and comparing indexes
+{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT:	9688:	integrity-check of table "{FEE4E14F-02A9-4550-B5CE-5FA2DA202E37}LT" (36) finishes with error 0 (0x0) after 0 seconds
+changing signature of C:\Users\user\AppData\Local\Temp\srum_c1946c1140794928aec95d8ac88e15d3\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 18:13:34.460 Rand:3825956613 Computer:
+scanning the database from page 1 to page 21254
+changing signature of C:\Users\user\AppData\Local\Temp\srum_c1946c1140794928aec95d8ac88e15d3\SRUDB.dat
+new DB signature is:
+Create time:Create time:12/09/2026 18:13:34.915 Rand:2363447781 Computer:
+
+Repair completed. Database corruption has been repaired!
+
+
+
+***** Eseutil completed in 7 seconds
+

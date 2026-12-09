@@ -29,7 +29,7 @@ namespace WindowsSystemManager.Application.DTOs.Processes
         public double GPUUsagePercentage { get; set; }
         public uint? SessionId { get; set; }
         public string SessionStatus { get; set; } = "Unknown";
-
+        public string ExecutablePath { get; set; } = string.Empty;
 
     }
 }

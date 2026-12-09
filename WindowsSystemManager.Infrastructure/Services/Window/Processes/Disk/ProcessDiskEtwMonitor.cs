@@ -44,12 +44,11 @@ public sealed class ProcessDiskEtwMonitor
             parser.DiskIOWriteInit += data =>
                 RegisterRequest(data.Irp, data.ProcessID, DiskIoType.Write);
 
-            parser.DiskIORead += data =>
-                CompleteRequest(data.Irp, data.TransferSize, DiskIoType.Read);
+     parser.DiskIORead += data =>
+    CompleteRequest(data.Irp, data.TransferSize, DiskIoType.Read, data.ProcessID);
 
-            parser.DiskIOWrite += data =>
-                CompleteRequest(data.Irp, data.TransferSize, DiskIoType.Write);
-
+parser.DiskIOWrite += data =>
+    CompleteRequest(data.Irp, data.TransferSize, DiskIoType.Write, data.ProcessID);
             parser.ProcessEndGroup += data =>
                 _cache.RemoveProcess(data.ProcessID);
 
@@ -75,23 +74,28 @@ public sealed class ProcessDiskEtwMonitor
         if ((Interlocked.Increment(ref _eventCount) & 1023) == 0)
             RemoveExpiredRequests();
     }
+private void CompleteRequest(ulong irp, int transferSize, DiskIoType expectedType, int fallbackProcessId = 0)
+{
+    if (irp == 0 || transferSize <= 0)
+        return;
 
-    private void CompleteRequest(ulong irp, int transferSize, DiskIoType expectedType)
+    int processId = fallbackProcessId;
+
+    if (_pendingRequests.TryRemove(irp, out var request))
     {
-        if (irp == 0 || transferSize <= 0)
-            return;
-
-        if (!_pendingRequests.TryRemove(irp, out var request))
-            return;
-
         if (request.Type != expectedType)
             return;
-
-        if (expectedType == DiskIoType.Read)
-            _cache.AddReadBytes(request.ProcessId, transferSize);
-        else
-            _cache.AddWriteBytes(request.ProcessId, transferSize);
+        processId = request.ProcessId;
     }
+
+    if (processId <= 0)
+        return;
+
+    if (expectedType == DiskIoType.Read)
+        _cache.AddReadBytes(processId, transferSize);
+    else
+        _cache.AddWriteBytes(processId, transferSize);
+}
 
     private void RemoveExpiredRequests()
     {
@@ -100,7 +104,7 @@ public sealed class ProcessDiskEtwMonitor
         foreach (var item in _pendingRequests)
         {
             if (Stopwatch.GetElapsedTime(item.Value.Timestamp, now) >
-                TimeSpan.FromSeconds(30))
+                TimeSpan.FromSeconds(5))
             {
                 _pendingRequests.TryRemove(item.Key, out _);
             }

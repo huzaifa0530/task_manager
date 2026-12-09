@@ -1,4 +1,5 @@
-﻿using System.Collections.Concurrent;
+﻿
+using System.Collections.Concurrent;
 
 namespace WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu
 {
@@ -21,6 +22,11 @@ namespace WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu
         public void Remove(int processId)
         {
             _cpuUsage.TryRemove(processId, out _);
+        }
+
+        public void Clear()
+        {
+            _cpuUsage.Clear();
         }
     }
 }

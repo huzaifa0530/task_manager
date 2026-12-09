@@ -1,22 +1,19 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.Text;
-using WindowsSystemManager.Application.DTOs.Processes;
 
 namespace WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu
 {
-    public class ProcessCpuBackgroundMonitor : BackgroundService
+    public sealed class ProcessCpuBackgroundMonitor : BackgroundService
     {
         private readonly ILogger<ProcessCpuBackgroundMonitor> _logger;
         private readonly ProcessCpuMonitor _cpuMonitor;
         private readonly ProcessCpuUsageCache _cpuUsageCache;
 
         private readonly ConcurrentDictionary<int, ProcessCpuSnapshot>
- _previousReadings = new();
+            _previousReadings = new();
 
         public ProcessCpuBackgroundMonitor(
             ILogger<ProcessCpuBackgroundMonitor> logger,
@@ -27,131 +24,191 @@ namespace WindowsSystemManager.Infrastructure.Services.Window.Processes.Cpu
             _cpuMonitor = cpuMonitor;
             _cpuUsageCache = cpuUsageCache;
         }
+
         protected override async Task ExecuteAsync(
             CancellationToken stoppingToken)
         {
             using var timer = new PeriodicTimer(
-            TimeSpan.FromSeconds(1));
+                TimeSpan.FromSeconds(1));
 
-            while (await timer.WaitForNextTickAsync(stoppingToken))
+            try
             {
-                Process[] allProcesses = Process.GetProcesses();
-
-                HashSet<int> activePids = new();
-
-                foreach (Process process in allProcesses)
+                while (await timer.WaitForNextTickAsync(stoppingToken))
                 {
+                    stoppingToken.ThrowIfCancellationRequested();
+
+                    Process[] allProcesses = Process.GetProcesses();
+                    HashSet<int> activePids = new();
+
                     try
                     {
-                        int processId = process.Id;
-                        activePids.Add(processId);
-                        string processName = process.ProcessName;
-                        DateTime creationTime = process.StartTime;
-                        long currentCpuTime =
-     _cpuMonitor.GetCpuTimes(processId);
-                        var time = _cpuMonitor.GetCpuTimes(processId);
-                        DateTime currentSampleTime = DateTime.UtcNow;
-                        if (!_previousReadings.TryGetValue(
-                         processId, out var previousSnapshot))
+                        foreach (Process process in allProcesses)
                         {
-                            StoreSnapshot(
-                                processId,
-                                creationTime,
-                                currentCpuTime,
-                                currentSampleTime);
+                            stoppingToken.ThrowIfCancellationRequested();
 
-                            _cpuUsageCache.Update(processId, 0);
-                        }
-                        else if (previousSnapshot.CreationTime != creationTime)
-                        {
-                            // PID was reused by another process.
-
-                            StoreSnapshot(
-                                processId,
-                                creationTime,
-                                currentCpuTime,
-                                currentSampleTime);
-
-                            _cpuUsageCache.Update(processId, 0);
-                        }
-                        else
-                        {
-                            // Same process calculate CPU time difference.
-
-                            long cpuTimeDifference =
-                                currentCpuTime -
-                                previousSnapshot.TotalProcessorTime;
-
-                            TimeSpan elapsedTime =
-                                currentSampleTime -
-                                previousSnapshot.LastSampleTime;
-
-                            if (cpuTimeDifference >= 0 &&
-                                elapsedTime.TotalSeconds > 0)
+                            try
                             {
-                                double cpuSeconds =
-                                    cpuTimeDifference / 10_000_000.0;
+                                int processId = process.Id;
+                                activePids.Add(processId);
+
+                                if (!TryReadProcess(
+                                    processId,
+                                    out DateTime creationTime,
+                                    out long currentCpuTime))
+                                {
+                                    continue;
+                                }
+
+                                long currentTimestamp =
+                                    Stopwatch.GetTimestamp();
+
+                                if (!_previousReadings.TryGetValue(
+                                    processId,
+                                    out ProcessCpuSnapshot? previousSnapshot) ||
+                                    previousSnapshot.CreationTime != creationTime)
+                                {
+                                    StoreSnapshot(
+                                        processId,
+                                        creationTime,
+                                        currentCpuTime,
+                                        currentTimestamp);
+
+                                    _cpuUsageCache.Remove(processId);
+                                    continue;
+                                }
+
+                                double elapsedSeconds =
+                                    (currentTimestamp -
+                                     previousSnapshot.LastSampleTime) /
+                                    (double)Stopwatch.Frequency;
+
+                                if (elapsedSeconds <= 0)
+                                {
+                                    continue;
+                                }
 
                                 double cpuPercentage =
-                                    (cpuSeconds /
-                                    (elapsedTime.TotalSeconds *
-                                    Environment.ProcessorCount)) * 100;
+                                    _cpuMonitor.CalculateCpuUsage(
+                                        previousSnapshot.TotalProcessorTime,
+                                        currentCpuTime,
+                                        elapsedSeconds);
 
-                                cpuPercentage = Math.Clamp(
-                                    cpuPercentage, 0, 100);
+                                if (double.IsFinite(cpuPercentage) &&
+                                    cpuPercentage >= 0)
+                                {
+                                    _cpuUsageCache.Update(
+                                        processId,
+                                        cpuPercentage);
+                                }
 
-                                _cpuUsageCache.Update(
-                                    processId, cpuPercentage);
+                                StoreSnapshot(
+                                    processId,
+                                    creationTime,
+                                    currentCpuTime,
+                                    currentTimestamp);
                             }
-
-                            // Update previous snapshot.
-
-                            StoreSnapshot(
-                                processId,
-                                creationTime,
-                                currentCpuTime,
-                                currentSampleTime);
+                            catch (Exception ex)
+                            {
+                                _logger.LogDebug(
+                                    ex,
+                                    "Unable to sample CPU for process {ProcessId}.",
+                                    GetProcessIdSafely(process));
+                            }
                         }
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger.LogDebug(
-                            ex,
-                            "Unable to sample process CPU information.");
                     }
                     finally
                     {
-                        process.Dispose();
+                        foreach (Process process in allProcesses)
+                        {
+                            process.Dispose();
+                        }
                     }
-                }
 
-                // Remove terminated processes.
-
-                foreach (var processId in _previousReadings.Keys)
-                {
-                    if (!activePids.Contains(processId))
-                    {
-                        _previousReadings.TryRemove(
-                            processId, out _);
-
-                        _cpuUsageCache.Remove(processId);
-                    }
+                    RemoveExitedProcesses(activePids);
                 }
             }
+            catch (OperationCanceledException) when (
+                stoppingToken.IsCancellationRequested)
+            {
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "CPU background monitoring stopped unexpectedly.");
+
+                throw;
+            }
+        }
+
+        private bool TryReadProcess(
+            int processId,
+            out DateTime creationTime,
+            out long cpuTime)
+        {
+            creationTime = default;
+            cpuTime = 0;
+
+            try
+            {
+                using Process process =
+                    Process.GetProcessById(processId);
+
+                creationTime = process.StartTime;
+            }
+            catch (Exception ex) when (
+                ex is InvalidOperationException ||
+                ex is ArgumentException ||
+                ex is System.ComponentModel.Win32Exception ||
+                ex is UnauthorizedAccessException)
+            {
+                return false;
+            }
+
+            return _cpuMonitor.TryGetCpuTimes(
+                processId,
+                out cpuTime);
         }
 
         private void StoreSnapshot(
             int processId,
             DateTime creationTime,
             long cpuTime,
-            DateTime sampleTime)
+            long sampleTimestamp)
         {
             _previousReadings[processId] = new ProcessCpuSnapshot
             {
                 CreationTime = creationTime,
                 TotalProcessorTime = cpuTime,
-                LastSampleTime = sampleTime
+                LastSampleTime = sampleTimestamp
             };
+        }
+
+        private void RemoveExitedProcesses(HashSet<int> activePids)
+        {
+            foreach (int processId in _previousReadings.Keys)
+            {
+                if (!activePids.Contains(processId))
+                {
+                    _previousReadings.TryRemove(
+                        processId,
+                        out _);
+
+                    _cpuUsageCache.Remove(processId);
+                }
+            }
+        }
+
+        private static int GetProcessIdSafely(Process process)
+        {
+            try
+            {
+                return process.Id;
+            }
+            catch
+            {
+                return -1;
+            }
         }
     }
 }

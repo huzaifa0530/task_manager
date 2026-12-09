@@ -14,8 +14,8 @@ public sealed class ProcessNetworkMonitor : BackgroundService
     private readonly ILogger<ProcessNetworkMonitor> _logger;
     private readonly ConcurrentDictionary<int, ProcessNetworkRate> _latestRates = new();
 
-    private static readonly TimeSpan SamplingInterval =
-        TimeSpan.FromSeconds(1);
+private static readonly TimeSpan SamplingInterval =
+    TimeSpan.FromSeconds(3);
 
 public ProcessNetworkMonitor(
         ProcessNetworkEtwMonitor etwMonitor,

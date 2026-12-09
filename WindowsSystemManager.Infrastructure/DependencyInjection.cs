@@ -5,6 +5,7 @@ using WindowsSystemManager.Application.Interfaces.Processes;
 using WindowsSystemManager.Application.Interfaces.Services;
 using WindowsSystemManager.Application.Interfaces.Startup;
 using WindowsSystemManager.Application.Interfaces.User;
+using WindowsSystemManager.Application.Services.Processes;
 using WindowsSystemManager.Infrastructure.Services.Common;
 using WindowsSystemManager.Infrastructure.Services.Linux.AppHistory;
 using WindowsSystemManager.Infrastructure.Services.Linux.Details;
@@ -45,6 +46,7 @@ namespace WindowsSystemManager.Infrastructure
         public static IServiceCollection AddInfrastructure(
             this IServiceCollection services)
         {
+            services.AddScoped<IProcessGroupingService, ProcessGroupingService>();
             if (OperatingSystem.IsLinux())
             {
                 // Linux services

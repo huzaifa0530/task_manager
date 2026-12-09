@@ -64,7 +64,7 @@ public static class GpuMonitor
                 }
             }
 
-            await Task.Delay(1000);
+            await Task.Delay(100);
 
             foreach (var item in counters)
             {
@@ -75,15 +75,21 @@ public static class GpuMonitor
                     if (double.IsNaN(usage) || double.IsInfinity(usage) || usage < 0)
                         continue;
 
-                    if (!results.TryGetValue(item.ProcessId, out var existing) ||
-                        usage > existing.UsagePercentage)
-                    {
-                        results[item.ProcessId] = new GpuMetric
-                        {
-                            UsagePercentage = Math.Clamp(usage, 0, 100),
-                            Engine = item.Engine
-                        };
-                    }
+             // GpuMonitor.cs - replace the MAX logic with SUM
+if (!results.TryGetValue(item.ProcessId, out var existing))
+{
+    results[item.ProcessId] = new GpuMetric
+    {
+        UsagePercentage = Math.Clamp(usage, 0, 100),
+        Engine = item.Engine
+    };
+}
+else
+{
+    existing.UsagePercentage = Math.Clamp(existing.UsagePercentage + usage, 0, 100);
+    // keep the engine with highest usage for display
+    if (usage > 0) existing.Engine = item.Engine;
+}
                 }
                 catch (Exception e)
                 {

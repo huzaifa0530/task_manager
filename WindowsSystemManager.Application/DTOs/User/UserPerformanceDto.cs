@@ -1,4 +1,6 @@
-﻿namespace WindowsSystemManager.Application.DTOs.User;
+﻿using WindowsSystemManager.Application.DTOs.Processes;
+
+namespace WindowsSystemManager.Application.DTOs.User;
 
 public sealed class UserPerformanceDto
 {
@@ -17,5 +19,5 @@ public sealed class UserPerformanceDto
     public double NetworkMbps { get; set; }
     public double GPUUsagePercentage { get; set; }
     public List<string> GPUEngines { get; set; } = new();
-    public List<string> Processes { get; set; } = new();
+    public List<ProcessDto> Processes { get; set; } = new();
 }
