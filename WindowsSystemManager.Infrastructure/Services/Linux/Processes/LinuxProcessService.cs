@@ -404,7 +404,9 @@ public sealed class LinuxProcessService : IProcessService
             Status = processStatus,
             CPU = cpuUsage,
             Memory = $"{memoryBytes / (1024.0 * 1024.0):F2} MB",
-            Disk = "N/A",
+            Disk = diskReadMBps < 0 || diskWriteMBps < 0
+    ? "N/A"
+    : $"Read: {diskReadMBps:F2} MB/s | Write: {diskWriteMBps:F2} MB/s",
             Network =
                 networkUploadBytesPerSecond < 0 ||
                 networkDownloadBytesPerSecond < 0

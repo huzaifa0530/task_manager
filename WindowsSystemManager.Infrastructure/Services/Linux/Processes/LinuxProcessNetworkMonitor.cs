@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -49,6 +48,7 @@ public sealed class LinuxProcessNetworkMonitor
                 double download = 0;
                 bool foundSocket = false;
                 bool foundTcpSocket = false;
+                bool inspectedSocket = false;   
                 bool permissionDenied = false;
 
                 try
@@ -97,6 +97,8 @@ public sealed class LinuxProcessNetworkMonitor
 
                             continue;
                         }
+
+                        inspectedSocket = true; 
 
                         try
                         {
@@ -180,7 +182,7 @@ public sealed class LinuxProcessNetworkMonitor
                     return (0, 0);
 
                 if (!foundTcpSocket)
-                    return (-1, -1);
+                    return inspectedSocket ? (0, 0) : (-1, -1);
 
                 return (
                     Math.Round(upload, 2),
